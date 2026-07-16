@@ -1,0 +1,16 @@
+<div class="game-slider">
+  <div class="row g-2">
+    <div class="col-6" *ngFor="let s of gameList">
+      <a [routerLink]="'/poker/detail/' + s.id" class="rounded-3">
+        <div class="game-item">
+          <div class="thumb">
+            <img loading="lazy" [src]="s.image" [alt]="s.name" width="130" height="70" class="responsive-img" />
+          </div>
+          <div class="play-btn">
+            <a>{{ s.name }}</a>
+          </div>
+        </div>
+      </a>
+    </div>
+  </div>
+</div>

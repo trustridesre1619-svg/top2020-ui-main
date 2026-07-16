@@ -1,0 +1,553 @@
+<header class="w-100 fixed-top header-top">
+  <div class="top-header row align-items-center py-2 m-0">
+    <div class="col-md-4 col-lg-3 d-flex">
+      <div class="align-self-center">
+        <button class="bg-transparent border-0 text-dark d-bar-none ps-0 pe-1" (click)="showSide()">
+          <img alt="exch" src="assets/img/login/bars.png" width="26px" class="responsive-img" />
+        </button>
+      </div>
+      <a class="brand-logo" routerLink="/home">
+        <img [src]="api?.domain?.logo" alt="{{ api?.domain?.name }}" class="" />
+        <!-- <img alt="exch" src="assets/img/Strongplay24.png" class="responsive-img" /> -->
+      </a>
+      <div class="d-md-none ms-auto">
+        <a (click)="toggleTheme()">
+          <i [class]="themeService.isDarkMode() ? 'fas fa-moon' : 'fas fa-sun'"></i>
+        </a>
+      </div>
+    </div>
+    <div class="col-md-8 col-lg-9 user-menus text-end">
+      <ul class="list-unstyled d-flex m-0 justify-content-end align-items-center">
+        <li class="d-none d-md-block pe-2">
+          <a (click)="toggleTheme()" class="text-color">
+            <i [class]="themeService.isDarkMode() ? 'fas fa-moon' : 'fas fa-sun'"></i>
+          </a>
+        </li>
+
+        <li class="dashboard-btn ng-star-inserted">
+          <a data-bs-toggle="modal" data-bs-target="#login" (click)="submitted = false" class="btn-getstarted">
+            <span class="animate-btn text-uppercase">Log In </span>
+          </a>
+        </li>
+        <li class="dashboard-btn ng-star-inserted ms-1 ms-sm-2">
+          <a *ngIf="api.domain?.show_register" data-bs-toggle="modal" data-bs-target="#register" (click)="loginSubmitted = false" class="btn-getstarted">
+            <span class="animate-btn text-uppercase">Register </span>
+          </a>
+        </li>
+        <li class="dashboard-btn ms-1 ms-sm-2" *ngIf="checkDemoUser">
+          <a class="btn" (click)="loginDemoUser()">
+            <span class="animate-btn text-uppercase">Demo Login </span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="nav-wrapper bottom-header d-none d-md-block">
+    <ul class="list-unstyled m-0 d-flex">
+      <li>
+        <a routerLink="/home" class="active d-flex">
+          <div class="icon-holder-small-h">
+            <img src="assets/img/login/home.png" />
+          </div>
+          <span>Home</span>
+        </a>
+      </li>
+      <li>
+        <a routerLink="/in-play" class="in_play-icon">
+          <img src="assets/img/login/in-play-new.png" class="responsive-img in_play_icon" />
+        </a>
+      </li>
+    </ul>
+  </div>
+</header>
+
+<!--login left side bar  start-->
+<div class="left-side-menu">
+  <div data-simplebar="init" class="h-100">
+    <div id="sidebar-menu">
+      <div class="d-none mobile-logo">
+        <a data-bs-toggle="modal" data-bs-target="#login" (click)="showSide()">
+          <img class="syslogo22 img-fluid" [src]="api?.domain?.logo" />
+          <!-- <img alt="exch" src="assets/img/Strongplay24.png" class="syslogo22 img-fluid" /> -->
+        </a>
+      </div>
+      <ul id="side-menu" class="options list-unstyled p-0 m-0">
+        <li class="nav-item">
+          <a class="nav-link active" data-bs-toggle="modal" data-bs-target="#login">
+            <span>
+              <img src="assets/img/login/sports.png" class="sports-img" />
+              <span class="btntext ms-2">All Sports</span>
+            </span>
+          </a>
+        </li>
+
+        <li *ngFor="let sport of sportMenu">
+          <a data-bs-toggle="collapse" (click)="showSide()" data-bs-toggle="modal" data-bs-target="#login" role="button" aria-expanded="false" aria-controls="collapseExample">
+            <span>
+              <img class="dash-icon" src="assets/img/login/{{ sport.name | lowercase }}.png" />
+              <span> {{ sport.name }} </span>
+            </span>
+            <span class="fa fa-plus rightAngle"></span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="left-slider title-bar">
+        <div class="w-100">
+          <!-- live casino start-->
+          <div class="title">
+            <h3>Live Casino</h3>
+          </div>
+          <div class="game-slider">
+            <div class="row g-2">
+              <div class="col-12">
+                <div class="game-item">
+                  <div class="thumb">
+                    <img loading="lazy" alt="" src="assets/img/login/ls1.jpg" class="responsive-img" />
+                  </div>
+                  <div class="play-btn">
+                    <a data-bs-toggle="modal" data-bs-target="#login" (click)="submitted = false">Casino Play</a>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="game-item">
+                  <div class="thumb">
+                    <img loading="lazy" alt="" src="assets/img/login/ls2.jpg" class="responsive-img" />
+                  </div>
+                  <div class="play-btn">
+                    <a data-bs-toggle="modal" data-bs-target="#login" (click)="submitted = false">Aviator Play</a>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="game-item">
+                  <div class="thumb">
+                    <img loading="lazy" alt="" src="assets/img/login/ls4.jpg" class="responsive-img" />
+                  </div>
+                  <div class="play-btn">
+                    <a data-bs-toggle="modal" data-bs-target="#login" (click)="submitted = false">Evolution Play</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- live casino end -->
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!--login left side bar  end-->
+
+<!-- bottom footer start -->
+<div class="bottom-tabs d-lg-none">
+  <ul>
+    <li class="truncate">
+      <a id="home-tab" data-bs-toggle="modal" data-bs-target="#login" (click)="submitted = false">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18.372" height="17.153" viewBox="0 0 18.372 17.153">
+          <g id="Group_396" data-name="Group 396" transform="translate(-0.045 0.003)">
+            <g id="Group_395" data-name="Group 395">
+              <path
+                id="Path_185"
+                data-name="Path 185"
+                d="M18.11,24.8l-2.791-2.791V18.781a1.056,1.056,0,0,0-2.111,0v1.113L11.13,17.815a2.777,2.777,0,0,0-3.84,0L.31,24.8A1.056,1.056,0,0,0,1.8,26.291l6.979-6.98a.623.623,0,0,1,.854,0l6.98,6.98a1.056,1.056,0,0,0,1.5-1.491Z"
+                transform="translate(-0.001 -17.047)"
+                fill="#333"></path>
+              <path
+                id="Path_186"
+                data-name="Path 186"
+                d="M75.652,127.9a.518.518,0,0,0-.733,0l-6.139,6.138a.52.52,0,0,0-.152.367v4.477a1.9,1.9,0,0,0,1.9,1.9h3.04v-4.707H77v4.707h3.04a1.9,1.9,0,0,0,1.9-1.9V134.4a.518.518,0,0,0-.152-.367Z"
+                transform="translate(-66.075 -123.632)"
+                fill="#333"></path>
+            </g>
+          </g>
+        </svg>
+        Home
+      </a>
+    </li>
+    <li id="inplay-tab" class="truncate">
+      <a data-bs-toggle="modal" data-bs-target="#login" (click)="submitted = false">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24">
+          <path d="M12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm-3 18v-12l10 6-10 6z"></path>
+        </svg>
+        In-Play
+      </a>
+    </li>
+    <li class="truncate">
+      <a data-bs-toggle="modal" data-bs-target="#login" (click)="submitted = false">&nbsp;</a>
+    </li>
+    <li id="wallet-tab" class="big">
+      <i class="fa fa-wallet" style="margin: -20px 0px 0px 0px; font-size: 23px"></i>
+    </li>
+    <li class="truncate">
+      <a id="casino-tab" data-bs-toggle="modal" data-bs-target="#login" (click)="submitted = false">
+        <svg xmlns="http://www.w3.org/2000/svg" id="Layer_2" data-name="Layer 2" width="18" height="18" viewBox="0 0 17.927 17.927">
+          <g id="_1" data-name="1">
+            <path
+              id="Path_159"
+              data-name="Path 159"
+              d="M8.964,17.927a8.964,8.964,0,1,1,8.964-8.964,8.964,8.964,0,0,1-8.964,8.964Zm0-17.2A8.232,8.232,0,1,0,17.2,8.964,8.232,8.232,0,0,0,8.964.732Z"
+              fill="#242424"></path>
+            <path
+              id="Path_160"
+              data-name="Path 160"
+              d="M59.172,64.294a5.122,5.122,0,1,1,5.122-5.122A5.122,5.122,0,0,1,59.172,64.294Zm0-9.512a4.39,4.39,0,1,0,4.39,4.39A4.39,4.39,0,0,0,59.172,54.782Z"
+              transform="translate(-50.209 -50.209)"
+              fill="#242424"></path>
+            <rect id="Rectangle_44" data-name="Rectangle 44" width="1.402" height="1.402" transform="translate(8.262 1.951)" fill="#242424"></rect>
+            <rect id="Rectangle_45" data-name="Rectangle 45" width="2.053" height="3.191" transform="translate(15.325 7.744)" fill="#242424"></rect>
+            <rect id="Rectangle_46" data-name="Rectangle 46" width="2.053" height="3.191" transform="translate(0.65 7.744)" fill="#242424"></rect>
+            <rect id="Rectangle_47" data-name="Rectangle 47" width="2.053" height="3.191" transform="matrix(0.512, 0.859, -0.859, 0.512, 13.618, 13.943)" fill="#242424"></rect>
+            <path id="Path_161" data-name="Path 161" d="M46.211,11.61l1.323,2.276-2.741,1.635L43.47,13.244Z" transform="translate(-40.38 -10.785)" fill="#242424"></path>
+            <rect id="Rectangle_48" data-name="Rectangle 48" width="2.053" height="3.191" transform="matrix(-0.512, 0.859, -0.859, -0.512, 7.153, 15.577)" fill="#242424"></rect>
+            <path id="Path_162" data-name="Path 162" d="M154.286,15.96l-1.256,1.967,2.741,1.635,1.255-1.967Z" transform="translate(-142.154 -14.826)" fill="#242424"></path>
+            <rect id="Rectangle_49" data-name="Rectangle 49" width="1.402" height="1.402" transform="translate(8.262 15.122)" fill="#242424"></rect>
+            <rect id="Rectangle_50" data-name="Rectangle 50" width="1.395" height="1.395" transform="translate(14.865 4.887) rotate(59.826)" fill="#242424"></rect>
+            <rect id="Rectangle_51" data-name="Rectangle 51" width="1.395" height="1.395" transform="translate(3.561 11.541) rotate(59.826)" fill="#242424"></rect>
+            <rect id="Rectangle_52" data-name="Rectangle 52" width="1.402" height="1.402" transform="translate(4.235 5.666) rotate(120.27)" fill="#242424"></rect>
+            <rect id="Rectangle_53" data-name="Rectangle 53" width="1.402" height="1.402" transform="translate(15.611 12.305) rotate(120.27)" fill="#242424"></rect>
+            <path
+              id="Path_163"
+              data-name="Path 163"
+              d="M102.231,83.124v-.845a2.909,2.909,0,0,1-1.411-.383l.235-.818a2.753,2.753,0,0,0,1.358.383c.549,0,.924-.27.924-.688,0-.392-.3-.645-.95-.88-.914-.33-1.506-.748-1.506-1.559a1.516,1.516,0,0,1,1.4-1.48V76h.711v.81a2.79,2.79,0,0,1,1.2.284l-.235.8a2.585,2.585,0,0,0-1.184-.3c-.61,0-.827.313-.827.61,0,.355.313.557,1.053.853.976.366,1.411.837,1.411,1.611a1.588,1.588,0,0,1-1.472,1.55v.9Z"
+              transform="translate(-93.654 -70.598)"
+              fill="#242424"></path>
+          </g>
+        </svg>
+        <span>Casino</span>
+      </a>
+    </li>
+    <li id="User-tab" class="truncate">
+      <a data-bs-toggle="modal" data-bs-target="#login" (click)="submitted = false">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 16 16">
+          <path id="ic_person_24px" d="M12,12A4,4,0,1,0,8,8,4,4,0,0,0,12,12Zm0,2c-2.67,0-8,1.34-8,4v2H20V18C20,15.34,14.67,14,12,14Z" transform="translate(-4 -4)"></path>
+        </svg>
+        <span class="username">User</span>
+      </a>
+    </li>
+  </ul>
+</div>
+<!-- end footer bottom -->
+
+<div class="modal fade" id="login" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header p-0 border-0">
+        <button type="button" class="close-btn" data-bs-dismiss="modal" aria-label="Close">
+          <i class="fas fa-times text-white"></i>
+        </button>
+      </div>
+      <div class="modal-body p-0">
+        <div class="row">
+          <div class="col-md-6 login-form">
+            <form class="login-detail" [formGroup]="loginForm" (ngSubmit)="loginUser()">
+              <div class="text-center login-logo mb-4">
+                <img alt="logo" class="logo-size" [src]="api?.domain?.logo" />
+                <!-- <img alt="exch" src="assets/img/Strongplay24.png" class="logo-size" /> -->
+              </div>
+              <div class="form-group">
+                <div class="input-formGroup">
+                  <input id="username" type="text" name="username" formControlName="username" placeholder="Enter Username" class="form-control" required />
+                  <label for="username">Username</label>
+                </div>
+                <div *ngIf="loginSubmitted && f['username'].errors" class="fs-12 text-danger">
+                  <div *ngIf="f['username'].errors?.['required']">This field is required</div>
+                </div>
+              </div>
+              <div class="form-group position-relative">
+                <div class="input-formGroup">
+                  <input formControlName="password" name="password" required placeholder="Enter Password" class="form-control" [type]="changeType ? 'password' : 'text'" />
+
+                  <label for="password">Password</label>
+                </div>
+
+                <a (click)="viewPass()" class="btn eye-position">
+                  <i [ngClass]="visible ? 'far fa-eye' : 'far fa-eye-slash'"></i>
+                </a>
+                <div *ngIf="loginSubmitted && f['password'].errors" class="fs-12 text-danger">
+                  <div *ngIf="f['password'].errors?.['required']">Password is required</div>
+                </div>
+              </div>
+              <div class="form-group form-check mb-3">
+                <input type="checkbox" class="form-check-input" id="rememeber" />
+                <label class="form-check-label" for="rememeber">KEEP ME SIGNED IN</label>
+              </div>
+              <!--          <label class="main">Remember me-->
+              <!--            <input type="checkbox" id="rememeber">-->
+              <!--            <span class="geekmark"></span>-->
+              <!--          </label>-->
+              <div class="d-flex justify-content-center mb-1 text">
+                <!-- <button type="submit" class="btn loginButton fw-600 btn-block">LOGIN</button> -->
+
+                <button type="submit" class="btn loginButton">
+                  <span class="animate-btn">Sign In</span>
+                </button>
+              </div>
+              <div class="text-center text-mumber pt-2 pb-4" *ngIf="api.domain?.show_register">
+                <a class="btn loginButton" data-bs-toggle="modal" data-bs-target="#forgetPassword" (click)="submitted = false">
+                  <span class="animate-btn">Forget Password ?</span>
+                </a>
+              </div>
+            </form>
+          </div>
+          <div class="col-md-6 right-side-col"></div>
+        </div>
+
+        <div class="col-md-6 d-flex justify-content-center mb-1 text">
+          <button class="btn whatsAppButton" *ngIf="api.domain?.mobile">
+            <a class="animate-btn" href="https://wa.me/{{ api.domain?.mobile }}" target="_blank"
+              >Whats App support 24*7
+              <i class="fab fa-whatsapp"></i>
+            </a>
+          </button>
+        </div>
+      </div>
+      <p class="mt-2 mb-1 text-center text-white fs-13">Easy bet place on multiple sports,casino with our mobile application</p>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="register" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header p-0 border-0">
+        <button type="button" class="close-btn" data-bs-dismiss="modal" aria-label="Close">
+          <i class="fas fa-times text-white"></i>
+        </button>
+      </div>
+      <div class="modal-body p-0">
+        <div class="row">
+          <div class="col-md-6 login-form">
+            <div class="text-center login-logo mb-4">
+              <img alt="logo" class="logo-size" [src]="api?.domain?.logo" />
+              <!-- <img alt="exch" src="assets/img/Strongplay24.png" class="logo-size" /> -->
+            </div>
+            <form class="login-detail" (ngSubmit)="registerUser()" [formGroup]="registerForm" autocomplete="off">
+              <div class="row">
+                <div class="col-lg-12">
+                  <div class="form-group">
+                    <label>Username</label>
+                    <input class="form-control" formControlName="username" name="username" placeholder="Enter Username" type="text" required />
+                    <div *ngIf="submitted && r['username'].errors" class="fs-12 text-danger">
+                      <div *ngIf="r['username'].errors.required">Username is required</div>
+                    </div>
+                    <div *ngIf="r['username'].errors?.['usernameExists']" class="fs-12 text-danger">
+                      <div style="color: red">Username Already Exits.</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-lg-12">
+                  <div class="form-group">
+                    <label>Name</label>
+                    <input class="form-control" formControlName="name" name="name" placeholder="Enter Name" type="text" required />
+                    <div *ngIf="submitted && r['name'].errors">
+                      <div *ngIf="r['name'].errors.required" class="fs-12 text-danger">Name is required</div>
+                    </div>
+                    <!---->
+                  </div>
+                  <div class="form-group">
+                    <label>Dealer Code</label>
+                    <input class="form-control" formControlName="code" name="code" placeholder="Enter Dealer Code" type="text" />
+                    <!-- <div *ngIf="submitted && r['code'].errors">
+                      <div *ngIf="r['code'].errors.required" class="fs-12 text-danger">Dealer Code is required</div>
+                    </div> -->
+                    <!---->
+                  </div>
+                </div>
+                <div class="col-lg-12">
+                  <div class="form-group">
+                    <label>Phone</label>
+                    <input class="form-control" formControlName="phone" name="phone" placeholder="Enter phone no" type="tel" required [minlength]="10" [maxlength]="11" />
+                    <div *ngIf="submitted && r['phone'].errors">
+                      <div *ngIf="r['phone'].errors.required" class="fs-12 text-danger">Phone no is required</div>
+                      <div *ngIf="r['phone'].errors?.['pattern']" class="fs-12 text-danger">Plese enter 10 digit mobile number</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-lg-12">
+                  <div class="form-group">
+                    <label>OTP for phone</label>
+                    <div class="input-group">
+                      <input class="form-control" formControlName="phoneOtp" name="phoneOtp" placeholder="Enter OTP" type="number" required />
+                      <div class="input-group-append">
+                        <button class="btn btn-warning" type="button" (click)="generateOtpForPhone()">Generate</button>
+                      </div>
+                    </div>
+
+                    <div *ngIf="submitted && r['phoneOtp'].errors" class="fs-12 text-danger">
+                      <div *ngIf="r['phoneOtp'].errors.required" class="fs-12 text-danger">OTP is required</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-lg-6">
+                  <div class="form-group">
+                    <label>Password</label>
+                    <input [required]="true" class="form-control" formControlName="password" name="password" placeholder="Enter Password" type="password" required />
+                    <div *ngIf="submitted && r['password'].errors" class="fs-12 text-danger">
+                      <div *ngIf="r['password'].errors.required">Password is required</div>
+                    </div>
+                    <!---->
+                    <!---->
+                  </div>
+                </div>
+                <div class="col-lg-6">
+                  <div class="form-group">
+                    <label>Confirm Password</label>
+                    <input [required]="true" class="form-control" formControlName="cPassword" name="cPassword" placeholder="Confirm Password" type="password" required />
+                    <div *ngIf="submitted && r['cPassword'].errors">
+                      <div *ngIf="r['cPassword'].errors.required" class="fs-12 text-danger">Confirm Password is required.</div>
+                      <div *ngIf="r['cPassword'].errors.mustMatch" class="fs-12 text-danger">Password and confirm password not match.</div>
+                    </div>
+                    <!---->
+                    <!---->
+                  </div>
+                </div>
+              </div>
+
+              <div class="row justify-content-center mb-1 mt-3 text">
+                <div class="col-12">
+                  <button type="submit" *ngIf="api.domain?.show_register" class="btn loginButton fw-600 w-100">
+                    <span class="animate-btn">Register</span>
+                  </button>
+                </div>
+              </div>
+              <!-- <div class="form-group mb-1">
+                        <a class="btn btn-warning btn-block " routerLink="/login">Login</a>
+                    </div>
+                    <small class="recaptchaTerms">This site is protected by reCAPTCHA and the Google
+                        <a href="javascript:void(0)">Privacy Policy</a> and
+                        <a href="javascript:void(0)">Terms of Service</a> apply.
+                    </small> -->
+            </form>
+          </div>
+          <div class="col-md-6 right-side-col"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="forgetPassword" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header p-0 border-0">
+        <button type="button" class="close-btn" data-bs-dismiss="modal" aria-label="Close">
+          <i class="fas fa-times text-white"></i>
+        </button>
+      </div>
+      <div class="modal-body p-0">
+        <div class="row">
+          <div class="col-md-6 login-form">
+            <form class="login-detail" (ngSubmit)="forgetUser()" [formGroup]="forgetForm" autocomplete="off">
+              <div class="text-center login-logo mb-4">
+                <img alt="logo" class="logo-size" [src]="api?.domain?.logo" />
+                <!-- <img alt="exch" src="assets/img/Strongplay24.png" class="logo-size" /> -->
+              </div>
+              <div class="row py-5">
+                <div class="col-lg-12 py-5">
+                  <div class="form-group">
+                    <div class="input-formGroup">
+                      <input class="form-control" formControlName="phone" name="phone" placeholder="Enter phone no" type="text" required [minlength]="10" [maxlength]="10" />
+                      <label for="username">Phone</label>
+                    </div>
+                    <div *ngIf="submitted && fP['phone']?.errors">
+                      <div *ngIf="fP['phone']?.errors.required" class="fs-12 text-danger">Phone no is required</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <button type="submit" class="btn loginButton">
+                <span class="animate-btn">Forget Password</span>
+              </button>
+
+              <div class="text-center text-mumber pt-4 pb-3">
+                <span class="text-white"> Already a member? </span>
+                <a class="register-btn text-primary" data-bs-toggle="modal" data-bs-target="#login" (click)="submitted = false"> LOGIN </a>
+              </div>
+            </form>
+          </div>
+          <div class="col-md-6 right-side-col"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="updatePassword" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header p-0 border-0">
+        <button type="button" class="close-btn" data-bs-dismiss="modal" aria-label="Close">
+          <i class="fas fa-times text-white"></i>
+        </button>
+      </div>
+
+      <div class="modal-body p-0">
+        <div class="row">
+          <div class="col-md-6 login-form">
+            <form class="login-detail" (ngSubmit)="updatePassword()" [formGroup]="updatePasswordForm" autocomplete="off">
+              <div class="text-center login-logo mb-4">
+                <img alt="logo" class="logo-size" [src]="api?.domain?.logo" />
+                <!-- <img alt="exch" src="assets/img/Strongplay24.png" class="logo-size" /> -->
+              </div>
+              <div class="row py-5">
+                <div class="col-lg-12 py-5">
+                  <div class="form-group">
+                    <div class="input-formGroup">
+                      <input class="form-control rounded-right" formControlName="otp" name="otp" placeholder="Enter OTP" type="number" required />
+                      <label for="username">OTP for phone</label>
+                    </div>
+                    <div *ngIf="submitted && u['otp']?.errors" class="fs-12 text-danger">
+                      <div *ngIf="u['otp']?.errors.required" class="fs-12 text-danger">OTP is required</div>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <div class="input-formGroup">
+                      <input [required]="true" class="form-control" formControlName="password" name="password" placeholder="Enter Password" type="password" required />
+                      <label for="username">Password</label>
+                    </div>
+                    <div *ngIf="submitted && u['password']?.errors" class="fs-12 text-danger">
+                      <div *ngIf="u['password']?.errors.required">Password is required</div>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <div class="input-formGroup">
+                      <input
+                        [required]="true"
+                        class="form-control"
+                        formControlName="confirmPassword"
+                        name="confirmPassword"
+                        placeholder="Confirm Password"
+                        type="password"
+                        required />
+                      <label for="username">Confirm Password</label>
+                    </div>
+                    <div *ngIf="submitted && u['confirmPassword']?.errors">
+                      <div *ngIf="u['confirmPassword']?.errors.required" class="fs-12 text-danger">Confirm Password is required.</div>
+                      <div *ngIf="u['confirmPassword']?.errors.mustMatch" class="fs-12 text-danger">Password and confirm password not match.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <button type="submit" class="btn loginButton">
+                <span class="animate-btn">Reset Password</span>
+              </button>
+              <div class="text-center text-mumber pt-4 pb-3">
+                <span class="text-white"> Already a member? </span>
+                <a class="register-btn text-primary" data-bs-toggle="modal" data-bs-target="#login" (click)="submitted = false"> LOGIN </a>
+              </div>
+            </form>
+          </div>
+          <div class="col-md-6 right-side-col"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

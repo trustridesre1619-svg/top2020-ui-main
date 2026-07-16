@@ -1,0 +1,971 @@
+<div class="fullPage" *ngIf="showLoader">
+  <div id="loader-three"></div>
+</div>
+<div id="wrapper">
+  <app-header></app-header>
+  <app-button-value (stakesChanged)="onStakeValueChanged($event)"></app-button-value>
+  <!-- <app-sidebar></app-sidebar> -->
+  <div class="content-page m-0">
+    <div class="content">
+      <div class="container px-1">
+        <a class="dragOuter-toggler jello-horizontal showToggler spannbookmaket fortvurl" (click)="getLiveTv()">
+          <svg version="1.0" xmlns="http://www.w3.org/2000/svg" width="512.000000pt" height="512.000000pt" viewBox="0 0 512.000000 512.000000" preserveAspectRatio="xMidYMid meet">
+            <g transform="translate(0.000000,512.000000) scale(0.100000,-0.100000)" fill="#000000" stroke="none">
+              <path
+                d="M1535 5096 c-27 -13 -62 -36 -77 -52 -92 -98 -72 -269 40 -347 41 -28 57 -32 123 -35 l76 -4 234 -234 234 -234 -865 0 c-713 0 -877 -3 -933 -15 -182 -38 -330 -193 -358 -377 -6 -39 -8 -603 -7 -1513 3 -1311 5 -1454 20 -1495 53 -148 156 -249 303 -300 53 -18 84 -20 331 -20 l272 0 4 -197 c3 -218 6 -230 66 -259 46 -22 98 -11 134 28 26 28 28 36 28 109 l0 79 1400 0 1400 0 0 -79 c0 -73 2 -81 28 -109 36 -39 88 -50 134 -28 60 29 63 41 66 259 l4 197 272 0 c247 0 278 2 331 20 147 51 250 152 303 300 15 41 17 184 20 1495 1 910 -1 1474 -7 1513 -21 135 -117 270 -238 335 -105 56 -110 57 -1053 57 l-865 0 234 234 234 234 76 4 c66 3 82 7 123 35 112 78 132 249 40 347 -38 40 -118 76 -172 76 -52 0 -134 -35 -167 -71 -38 -42 -65 -115 -62 -170 l3 -50 -320 -320 -319 -319 -65 0 -65 0 -319 319 -320 320 3 50 c3 55 -24 128 -62 170 -33 36 -115 71 -167 71 -27 0 -66 -10 -95 -24z m3210 -1159 c51 -23 91 -61 118 -112 l22 -40 3 -1425 c2 -975 -1 -1441 -8 -1476 -15 -69 -59 -127 -122 -158 l-52 -26 -2146 0 -2146 0 -52 26 c-63 31 -107 89 -122 158 -7 35 -10 501 -8 1476 l3 1425 22 41 c37 69 91 107 178 127 11 3 976 4 2145 3 2024 -1 2127 -2 2165 -19z"></path>
+            </g>
+          </svg>
+        </a>
+        <di44v class="row justify-content-center" *ngIf="showTv && tvUrl">
+          <div class="col-md-4 video-fix p-0">
+            <a (click)="closeTv()" class="closed-tv closeicon">
+              <img src="../../assets/image/close.webp" alt="" />
+            </a>
+            <iframe [src]="tvUrl | safeUrl" allowfullscreen="" width="100%" height="236px" frameborder="0"></iframe>
+          </div>
+        </di44v>
+
+        <!-- <div class="card-body bg-primary1">
+          <iframe [src]="scoreUrl | safeUrl" width="100%" allowfullscreen="" width="100%" height="143" frameborder="0"></iframe>
+        </div> -->
+        <div class="card-body bg-primary1">
+          @if( match?.SportID == 4){
+          <iframe [src]="scoreUrl | safeUrl" width="100%" allowfullscreen="" width="100%" height="143" frameborder="0"></iframe>
+          } @else if (match?.SportID == 2 || match?.SportID == 1) {
+          <iframe [src]="scoreUrl1 | safeUrl" width="100%" allowfullscreen="" width="100%" height="143" frameborder="0"></iframe>
+          }
+        </div>
+
+        <!-- ************************************** -->
+        <div class="row scroll-form" id="bet_table" *ngFor="let market of markets; let mi = index; trackBy: trackByMarket">
+          <div class="main_div p-0 bg-white">
+            <div class="market_type_row rounded-0">
+              <div class="pointer d-flex justify-content-between align-items-center">
+                <div class="d-flex align-items-center fs-12">Market : {{ market.market_name }}</div>
+                <!-- <div *ngIf="market.market_name == 'Match Odds'">
+                  <span class="align-self-center text-color pt-1px">
+                    <small class="ms-2 p-1 rounded text-white fs-12"
+                      [ngClass]="getBetCount(market.marketid) > 0 ? 'bg-success' : 'bg-danger'" style="cursor: pointer"
+                      (click)="openBetSlip(market, false, 'auto');inView(item1)">Cashout</small>
+                  </span>
+                </div> -->
+              </div>
+            </div>
+            <!--  -->
+            <div class="d-flex w-100 run_mod_color">
+              <div class="w-40 fw-bold div_runer">
+                <span class="fs-11" style="color: #45bccb"> Min : {{ market.min_stack }} | Max : {{ market.max_stack }}</span>
+              </div>
+              <div class="d-flex w-30">
+                <div class="w-50 text-center fw-bold div_runer lagai_box">LAGAI</div>
+                <div class="w-50 text-center fw-bold div_runer khai_box">KHAI</div>
+              </div>
+              <div class="w-27 text-center fw-bold div_runer">POSITION</div>
+            </div>
+            <ng-container *ngFor="let runner of market.runners">
+              <div class="d-flex w-100">
+                <div class="w-40 run_name" [ngClass]="marketSuspended(market, runner, match) ? 'bg-white' : 'bet_position'">
+                  <span class="">
+                    {{ runner.name }}
+                  </span>
+                </div>
+                <div class="d-flex w-30 position-relative">
+                  <div class="w-50 lagai_box_color lagai_border" (click)="openBetSlip(market, runner, 'back'); inView(item1)">
+                    {{ runner?.back0?.price }}
+                  </div>
+
+                  <div class="w-50 khai_box_color khai_border" [class.disabled]="market.market_name === 'Toss'" (click)="openBetSlip(market, runner, 'lay'); inView(item1)">
+                    {{ market.market_name === 'Toss' ? 0 : runner?.lay0?.price }}
+                  </div>
+
+                  <!-- suspended -->
+                  <div class="suspended_value" *ngIf="getStatus(market, runner, match)">
+                    <span class="ellipsis">{{ getStatus(market, runner, match) }}</span>
+                  </div>
+                  <!-- toss suspended -->
+                  <div class="suspended_value" *ngIf="market.market_name == 'Toss' && isTossHidden(match?.MstDate)">
+                    <span class="ellipsis">Suspend</span>
+                  </div>
+                  <!-- suspended -->
+                </div>
+                <div class="w-27 run_name text-center" [ngClass]="marketSuspended(market, runner, match) ? 'bg-white' : 'bet_position'">
+                  {{ getProfitLoss(market.marketid, runner.id) }}
+                </div>
+              </div>
+            </ng-container>
+            <div class="text-end pe-2" *ngIf="market.message">{{ market.message }}</div>
+          </div>
+        </div>
+
+        <!-- ****************************fancy code *******************-->
+
+        <div class="row scroll-form custom-markets-divs" id="session_bet_table">
+          @for(c of [{label:'Fancy Markets',value:'Session'}]; track c){
+
+          <div class="market_type_row py-1 rounded-bottom-0 d-flex justify-content-between align-items-center" *ngIf="fancies.length > 0">
+            <div class="fs-12 fw-bold">{{ c.label }}</div>
+
+            <div class="pt-1">
+              <span class="me-2 bg-white-badge fw-bold">{{ fancyLiability }}</span>
+            </div>
+          </div>
+
+          <div class="market_type_row mx-auto rounded-0 pt-1 pb-0" *ngIf="fancies.length > 0">
+            @if(c.value=='Session'){
+            <nav class="mx-md-auto all-fancy-category pb-1">
+              <div class="nav nav-tabs px-1 border-0" id="nav-tab" role="tablist">
+                <button
+                  class="nav-link"
+                  id="nav-all-tab"
+                  data-bs-toggle="tab"
+                  data-bs-target="#nav-all"
+                  type="button"
+                  role="tab"
+                  [ngClass]="category === 'All' ? 'active' : ''"
+                  (click)="changeFancyFilter('All')"
+                  aria-controls="nav-all"
+                  aria-selected="true">
+                  All
+                </button>
+                <button
+                  class="nav-link"
+                  id="nav-Session-tab"
+                  data-bs-toggle="tab"
+                  data-bs-target="#nav-Session"
+                  type="button"
+                  role="tab"
+                  [ngClass]="category === 'Session' ? 'active' : ''"
+                  (click)="changeFancyFilter('Session')"
+                  aria-controls="nav-Session"
+                  aria-selected="false">
+                  Session
+                </button>
+                <button
+                  class="nav-link"
+                  id="nav-Session-tab"
+                  data-bs-toggle="tab"
+                  data-bs-target="#nav-Session"
+                  type="button"
+                  role="tab"
+                  [ngClass]="category === 'Result' ? 'active' : ''"
+                  (click)="changeFancyFilter('Result')"
+                  aria-controls="nav-Session"
+                  aria-selected="false">
+                  Result Waiting
+                </button>
+              </div>
+            </nav>
+
+            @if (fancyFilter == 0) {
+            <nav class="overFancy px-0 py-1 p-md-2">
+              <div class="nav nav-tabs flex-nowrap border-0 overflowX-auto justify-content-lg-center" id="nav-tab" role="tablist">
+                @for (p of priorities; track p) {
+                <button
+                  class="nav-link text-nowrap"
+                  id="nav-home-tab"
+                  data-bs-toggle="tab"
+                  data-bs-target="#tabsFancy"
+                  type="button"
+                  role="tab"
+                  (click)="changePriorityFilter(p.value)"
+                  aria-controls="nav-home"
+                  aria-selected="true"
+                  [ngClass]="p.value == priorityFilter ? 'active' : ''">
+                  {{ p.name }}
+                </button>
+                }
+              </div>
+            </nav>
+            } }
+          </div>
+
+          <!-- mobile code nav tab start -->
+          <!-- <div class="market_type_row rounded-0 d-lg-none pb-1" *ngIf="fancies.length > 0">
+              @if(c.value=='Session'){
+              <nav class="overFancy p-0">
+                <div class="nav nav-tabs flex-nowrap border-0 justify-content-lg-center" id="nav-tab" role="tablist">
+                  <ng-container *ngFor="let p of priorities">
+                    <button class="nav-link text-nowrap" id="nav-home-tab" data-bs-toggle="tab"
+                      data-bs-target="#tabsFancy" type="button" role="tab" (click)="changePriorityFilter(p.value)"
+                      aria-controls="nav-home" aria-selected="true" [ngClass]="p.value == priorityFilter ? 'active' : ''">
+                      {{ p.name }}
+                    </button>
+                  </ng-container>
+                </div>
+              </nav>
+              }
+            </div> -->
+          <!-- mobile code nav tab closed -->
+
+          <div id="collapse{{ c.value }}" class="col-md-12 px-0 collapse show" *ngIf="fancies.length > 0">
+            <table class="table table-bordered session-bets-table">
+              <thead class="w-100">
+                <tr class="sessions-header font-sans-serif" colspan="12">
+                  <th class="fs-12 light-gray text-uppercase w-40">Selection</th>
+                  <th class="fs-12 w-51 light-gray px-0">
+                    <div class="d-flex justify-content-center">
+                      <div class="text-center md_widdiv">No</div>
+                      <div class="text-center rate_th d-none d-sm-block">RATE</div>
+                      <div class="text-center md_widdiv">Yes</div>
+                      <div class="text-center rate_th d-none d-sm-block">RATE</div>
+                    </div>
+                  </th>
+                  <th class="fs-12 w-10 text-center light-gray">P</th>
+                  <!-- <th colspan="1" class="fs-12 text-center light-gray md-min-width d-none d-lg-block">Min/Max</th> -->
+                </tr>
+              </thead>
+              <tbody class="w-100 table_border_fancy">
+                @for(f of fancies|filterByImpure:['in_priority']:c.value=='Session'?priorityFilter:'';track f.ID; let dF = $index) { @if (f.hasResult == resultStatus) {
+                <tr id="fancyOn16" style="border: 1px solid #ddd" *ngIf="f.active !== 9 && f.is_indian_fancy == (c.value == 'Session' ? 1 : 0)">
+                  <td class="pe-0">
+                    <div class="d-flex">
+                      <span class="match_runner_name">{{ f.HeadName }}</span>
+
+                      <span class="tooltips ms-auto px-1">
+                        <img src="../../assets/image/info.png" />
+                        <span class="tooltiptext"> {{ f.min_stack }}/ {{ f.max_stack }}</span>
+                      </span>
+                    </div>
+                  </td>
+                  <td class="position-relative p-0 fancy_rate">
+                    <div class="d-flex fancy">
+                      <div class="khai_box_color" (click)="openFancyBetSlip(f, 'lay'); inView(item1)">
+                        <span id="fancylay16" class="d-block">{{ f.SessInptNo }}</span>
+                        <span class="d-sm-none session_rate fs-16">{{ f.NoValume }}</span>
+                      </div>
+                      <div class="d-none d-sm-block bet-val-cent rate_th">
+                        <span class="fs-14">{{ f.NoValume }}</span>
+                      </div>
+                      <div class="lagai_box_color" (click)="openFancyBetSlip(f, 'back'); inView(item1)">
+                        <span id="fancyback16" class="d-block">{{ f.SessInptYes }}</span>
+                        <span class="d-sm-none session_rate fs-16">{{ f.YesValume }}</span>
+                      </div>
+                      <div class="d-none d-sm-block bet-val-cent rate_th">
+                        <span id="fancybacksize16" class="fs-14">{{ f.YesValume }}</span>
+                      </div>
+                    </div>
+                    <!-- <div class="suspended_value text-center w-100" *ngIf="f.active !== 1">
+                        <span class="ellipsis">{{ f.active === 0 ? 'IN ACTIVE' : 'SUSPENDED' }}</span>
+                      </div> -->
+                    <div class="suspended_value text-center" *ngIf="f.status != ''">
+                      <span class="ellipsis">{{ f.status }}</span>
+                    </div>
+                    <div class="suspended_value text-center" *ngIf="f.active !== 1">
+                      <span class="ellipsis">{{ f.active === 0 ? 'IN ACTIVE' : 'SUSPENDED' }}</span>
+                    </div>
+                  </td>
+
+                  <!-- <td colspan="2" class="khai-box-color" (click)="openFancyBetSlip(f, 'lay');inView(item1)">
+                      <span id="fancylay16" class="d-block">{{ f.SessInptNo }}</span>
+                      <span class="d-sm-none session_rate fs-16">{{ f.NoValume }}</span>
+                    </td>
+                    <td colspan="1" class="d-none d-sm-block bet-val-cent">
+                      <span class="fs-14">{{ f.NoValume }}</span>
+                    </td>
+                    <td colspan="2" class="lagai-box-color" (click)="openFancyBetSlip(f, 'back');inView(item1)">
+                      <span id="fancyback16" class="d-block">{{ f.SessInptYes }}</span>
+                      <span class="d-sm-none session_rate fs-16">{{ f.YesValume }}</span>
+                    </td>
+                    <td colspan="1" class="d-none d-sm-block bet-val-cent">
+                      <span id="fancybacksize16" class="fs-14">{{ f.YesValume }}</span>
+                    </td> -->
+                  <!-- <td colspan="6" class="position-relative p-0">
+                      <table class="w-100">
+                        <tr>
+                          
+                        </tr>
+                        <tr>
+                          <div class="suspended text-center" *ngIf="f.status != ''">
+                            <span class="ellipsis">{{ f.status }}</span>
+                          </div>
+                          <div class="suspended text-center" *ngIf="f.active !== 1">
+                            <span class="ellipsis">{{ f.active === 0 ? 'IN ACTIVE' : 'SUSPENDED' }}</span>
+                          </div>
+                        </tr>
+                      </table>
+                    </td> -->
+
+                  <td (click)="viewBook(f)" class="bet-place-tbl-td bet-val-cent close-status font-sans-serif">
+                    <img class="ladder_img" src="assets/image/ladder.webp" width="50px" (click)="viewBook(f)" />
+                  </td>
+                  <!-- <td class="text-center d-none d-lg-block">
+                      <span>
+                        {{ f.min_stack }}/
+                        {{ f.max_stack }}
+                      </span>
+                    </td> -->
+                </tr>
+                } }
+              </tbody>
+            </table>
+          </div>
+
+          }
+        </div>
+
+        <!-- ******************** bet slip ************************** -->
+
+        <div class="d-md-none mobileBetslipform">
+          <div class="modal fade" id="mobile_betslip" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+              <div id="" class="modal-content">
+                <div class="modal-body p-0">
+                  <form (ngSubmit)="betPlace()" [formGroup]="betForm">
+                    <div class="table table-responsive" style="margin: 0; background: #49418c">
+                      <div id="countdown">
+                        <div id="countdown-number">{{ countdown }}</div>
+                      </div>
+                      <table class="w-100 market-rate-table">
+                        <tbody>
+                          <tr>
+                            <td class="cls-td text-black text-center">
+                              {{ betVal.runnerName }}
+                            </td>
+                            <td class="cls-td text-black text-center">
+                              @if(market_name !== 'Fancy'){ @if(betType == 'back'){ LAGAI } @else { KHAI } } @else { @if(betType == 'back'){ YES } @else { NO } }
+                            </td>
+                            <td class="cls-td text-black text-center">
+                              <input type="text" formControlName="price" class="price_input" (input)="calProfit()" required="required" readonly disabled />
+                            </td>
+                          </tr>
+                          <tr>
+                            <td colspan="2" class="p-0">
+                              <input
+                                formControlName="stake"
+                                class="enter_coins"
+                                id="noKeyboardInput"
+                                placeholder="Enter Coins"
+                                type="number"
+                                required="required"
+                                maxlength="4"
+                                (keyup)="calProfit()"
+                                inputmode="none"
+                                readonly />
+                            </td>
+                            <td class="close-num-keyboard" data-bs-toggle="modal" data-bs-target="#exampleModal">
+                              <img src="../../assets/image/setting.webp" width="18px" />
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <div class="table" style="margin: 0">
+                      <div class="bet-values-row divv">
+                        <button type="button" class="text-center cls-td fw-bold" *ngFor="let i of stake" (click)="stockValue(i); calProfit()">{{ i }}</button>
+                      </div>
+                    </div>
+                    <div class="table table-responsive" style="margin: 0">
+                      <table class="num-pad numpad-table w-100">
+                        <tbody>
+                          <tr>
+                            <td class="cls-td text-center fancy-modal-number" (click)="increment(1); calProfit()">1</td>
+                            <td class="cls-td text-center fancy-modal-number" (click)="increment(2); calProfit()">2</td>
+                            <td class="cls-td text-center fancy-modal-number" (click)="increment(3); calProfit()">3</td>
+                          </tr>
+                          <tr>
+                            <td class="cls-td text-center fancy-modal-number" (click)="increment(4); calProfit()">4</td>
+                            <td class="cls-td text-center fancy-modal-number" (click)="increment(5); calProfit()">5</td>
+                            <td class="cls-td text-center fancy-modal-number" (click)="increment(6); calProfit()">6</td>
+                          </tr>
+                          <tr>
+                            <td class="cls-td text-center fancy-modal-number" (click)="increment(7); calProfit()">7</td>
+                            <td class="cls-td text-center fancy-modal-number" (click)="increment(8); calProfit()">8</td>
+                            <td class="cls-td text-center fancy-modal-number" (click)="increment(9); calProfit()">9</td>
+                          </tr>
+                          <tr>
+                            <td class="cls-td text-center fancy-modal-number" (click)="decrement(1); calProfit()">
+                              <img src="./assets/image/backspace.png" width="23px" class="close_color" />
+                            </td>
+                            <td class="cls-td text-center fancy-modal-number" (click)="increment(00); calProfit()">0</td>
+                            <td class="cls-td text-center" id="clear" (click)="clearStake(); calProfit()">
+                              <img src="./assets/image/close.png" width="13px" class="close_color" />
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <div class="table table-responsive" style="margin: 0">
+                      <table class="table table-responsive w-100 mb-0">
+                        <tbody>
+                          <tr>
+                            <th style="background: #631515 !important; line-height: 30px; text-align: center">
+                              <button type="button" class="cancel-numeric-keyboard" (click)="clearBet()">CANCEL</button>
+                            </th>
+                            <th style="background: #267531 !important; line-height: 30px; text-align: center">
+                              <button type="submit" [disabled]="!betForm.valid || submitted" class="cancel-numeric-keyboard">
+                                <span>Done</span>
+                                <img src="../../assets/image/circle.png" width="18px" class="loader-spin ms-1" *ngIf="isLoading" />
+                              </button>
+                            </th>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="d-none d-md-block">
+          <div #item1 class="Betting-tab desktop_betslip" style="display: none">
+            <div class="betting-section text-color" style="overflow: hidden; position: relative">
+              <!-- ********************************************** -->
+              <form (ngSubmit)="betPlace()" [formGroup]="betForm" class="mx-2">
+                <div id="bet_slip" class="d-flex align-items-center">
+                  <div class="market-blocks d-flex align-items-center">
+                    <span class="market_bet fw-bold">Market :</span>
+                    <span class="runner_nam">{{ market_name }}</span>
+
+                    <span class="fw-bold">RATE :</span>
+                    <span class="me-3">
+                      <input
+                        type="text"
+                        formControlName="price"
+                        class="rounded-0 border-0 background-transparent"
+                        (input)="calProfit()"
+                        required="required"
+                        disabled=""
+                        style="width: 38px; height: 40px" />
+                    </span>
+
+                    <span class="fw-bold">TEAM :</span>
+                    <span class="runner_nam">{{ betVal.runnerName }}</span>
+
+                    <span class="fw-bold">BAT :</span>
+                    <span class="" [ngClass]="{ back: betType == 'back', lay: betType == 'lay' }">
+                      @if(market_name !== 'Fancy'){ @if(betType == 'back'){ LAGAI } @else { KHAI } } @else { @if(betType == 'back'){ YES } @else { NO } }
+                    </span>
+                  </div>
+                  <div id="amount_blocks" class="place-amount d-flex">
+                    <div class="d-flex">
+                      <span class="mb-0">AMOUNT</span>
+                      <div class="input-groups">
+                        <input formControlName="stake" placeholder="Stake" type="number" required="required" maxlength="4" (keyup)="calProfit()" class="" />
+                        <button type="submit" class="btn btn_place" [disabled]="!betForm.valid || submitted">
+                          <span>Done</span>
+                          <img src="../../assets/image/circle.png" width="18px" class="loader-spin ms-1" *ngIf="isLoading" />
+                        </button>
+                      </div>
+                    </div>
+
+                    <div id="countdown">
+                      <div id="countdown-number" style="line-height: 30px">{{ countdown }}</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="place-bet-buttons d-block" style="overflow: hidden">
+                  <table class="bet-value-buttons-table mt-0">
+                    <tbody>
+                      <tr>
+                        <td *ngFor="let i of stake" (click)="stockValue(i); calProfit()">
+                          <button type="button" class="default-value-btn text-center">{{ i }}</button>
+                        </td>
+
+                        <td>
+                          <button type="button" data-bs-toggle="modal" data-bs-target="#exampleModal" class="default-value-btn clear-btn" style="background-color: grey !important">
+                            <img width="20px" src="assets/image/setting.webp" alt="" />
+                          </button>
+                        </td>
+                        <td>
+                          <button type="button" class="btn-clear-button" (click)="clearStake(); calProfit()">Cancel</button>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </form>
+              <!-- ********************************************** -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Bet place modal -->
+        <div class="Bet_place modal fade" id="myModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+          <div class="modal-dialog modal-dialog-centered">
+            <div
+              class="modal-content"
+              [ngStyle]="errorMsgStatus ? { background: '#008100' } : { background: '#880808' }"
+              style="color: #fff; border-radius: 12px; margin: 0px 10px">
+              <div class="modal-body text-center betplaceModalBody">
+                <p id="errorMessage" class="mb-3">{{ notificationMsg }} <i class=""></i></p>
+                <a class="mb-2 text-white text-center" data-bs-dismiss="modal">
+                  <span *ngIf="errorMsgStatus">
+                    <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130.2 130.2">
+                      <circle class="path circle" fill="none" stroke="#fff" stroke-width="10" stroke-miterlimit="10" cx="65.1" cy="65.1" r="62.1" />
+                      <polyline
+                        class="path check"
+                        fill="none"
+                        stroke="#fff"
+                        stroke-width="10"
+                        stroke-linecap="round"
+                        stroke-miterlimit="10"
+                        points="100.2,40.2 51.5,88.8 29.8,67.5 " />
+                    </svg>
+                  </span>
+                  <span *ngIf="!errorMsgStatus">
+                    <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130.2 130.2">
+                      <circle class="path circle" fill="none" stroke="#fff" stroke-width="9" stroke-miterlimit="10" cx="65.1" cy="65.1" r="62.1" />
+                      <line class="path line" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-miterlimit="10" x1="34.4" y1="37.9" x2="95.8" y2="92.3" />
+                      <line class="path line" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-miterlimit="10" x1="95.8" y1="38" x2="34.4" y2="92.2" />
+                    </svg>
+                  </span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- ******************* bet slip end ********************* -->
+
+        <div class="row scroll-form custom-markets-divs" style="padding-top: 0px" id="fancy-bet" *ngIf="bets.length">
+          <div class="table-responsive">
+            <table class="table table-bordered" style="table-layout: auto">
+              <thead>
+                <tr>
+                  <th colspan="6" class="bet-place-tbl-th market_type_row market-name-row-color">
+                    <div class="d-flex justify-content-between align-items-center">
+                      <div class="fs-12 d-flex align-items-center">SESSION BETS ( {{ bets.length }} )</div>
+                      <div>
+                        <img src="../../assets/image/arrow_down.png" width="18px" class="arrow_down" />
+                      </div>
+                    </div>
+                  </th>
+                </tr>
+                <tr>
+                  <th class="run-pos-rate">RUNNER</th>
+                  <th class="run-pos-rate">RUNS</th>
+                  <th class="run-pos-rate">RATE</th>
+                  <th class="run-pos-rate">AMOUNT</th>
+                  <th class="run-pos-rate">p/l</th>
+                  <th class="run-pos-rate">MODE</th>
+                </tr>
+              </thead>
+              <tbody class="table mb-0" *ngIf="bets == undefined || bets.length == 0">
+                <tr>
+                  <td colspan="5" class="text-dark text-center">No Data</td>
+                </tr>
+              </tbody>
+              <tbody class="table mb-0 table_border" *ngIf="bets != undefined || bets.length != 0">
+                <tr *ngFor="let bet of bets" [ngClass]="{ backcolortr: bet.isBack == '0', laycolortr: bet.isBack == '1' }">
+                  <td class="text-dark">{{ bet.selectionName }}</td>
+                  <td class="text-dark">{{ bet.Odds | number : '1.0' }}</td>
+                  <td class="text-dark">{{ bet.volume }}</td>
+                  <td class="text-dark">{{ bet.Stack }}</td>
+                  <!-- <td class="text-dark">{{ bet.MstDate | date : 'medium' }}</td> -->
+                  <td class="text-dark">{{ bet.P_L }}</td>
+                  <td class="bet-place-tbl-td session-value-box-color">@if(bet.isBack == '0'){ yes } @else { no }</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="row scroll-form custom-markets-divs" style="padding-top: 0px" id="fancy-bet" *ngIf="matchOddsBets.length">
+          <div class="table-responsive">
+            <table class="table table-bordered" style="table-layout: auto">
+              <thead>
+                <tr>
+                  <th colspan="5" class="bet-place-tbl-th market_type_row market-name-row-color">
+                    <div class="d-flex justify-content-between align-items-center">
+                      <div class="fs-12 d-flex align-items-center">MATCH BETS ( {{ matchOddsBets.length }} )</div>
+                      <div>
+                        <img src="../../assets/image/arrow_down.png" width="18px" class="arrow_down" />
+                      </div>
+                    </div>
+                  </th>
+                </tr>
+                <tr>
+                  <th class="run-pos-rate">RUNNER</th>
+                  <th class="run-pos-rate">RUNS</th>
+                  <!-- <th class="run-pos-rate">RATE</th> -->
+                  <th class="run-pos-rate">AMOUNT</th>
+                  <th class="run-pos-rate">p/l</th>
+                  <th class="run-pos-rate">MODE</th>
+                </tr>
+              </thead>
+              <tbody class="table mb-0" *ngIf="matchOddsBets == undefined || matchOddsBets.length == 0">
+                <tr>
+                  <td colspan="5" class="text-dark text-center">No Data</td>
+                </tr>
+              </tbody>
+              <tbody class="table mb-0" *ngIf="matchOddsBets != undefined || matchOddsBets.length != 0">
+                <tr *ngFor="let bet of matchOddsBets" [ngClass]="{ backcolortr: bet.isBack == '0', laycolortr: bet.isBack == '1' }">
+                  <td class="text-dark">{{ bet.selectionName }}</td>
+                  <td class="text-dark">{{ bet.Odds | number : '1.0' }}</td>
+                  <td class="text-dark">{{ bet.Stack }}</td>
+                  <!-- <td class="text-dark">{{ bet.MstDate | date : 'medium' }}</td> -->
+                  <td class="text-dark">{{ bet.P_L }}</td>
+                  <td class="bet-place-tbl-td session-value-box-color">@if(bet.isBack == '0'){ LAGAI } @else { KHAI }</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- bookmaker -->
+        <div class="row scroll-form custom-markets-divs" style="padding-top: 0px" id="fancy-bet" *ngIf="bookmaker.length">
+          <div class="table-responsive">
+            <table class="table table-bordered" style="table-layout: auto">
+              <thead>
+                <tr>
+                  <th colspan="5" class="bet-place-tbl-th market_type_row market-name-row-color">
+                    <div class="d-flex justify-content-between align-items-center">
+                      <div class="fs-12 d-flex align-items-center">BOOKMAKER BETS ( {{ bookmaker.length }} )</div>
+                      <div>
+                        <img src="../../assets/image/arrow_down.png" width="18px" class="arrow_down" />
+                      </div>
+                    </div>
+                  </th>
+                </tr>
+                <tr>
+                  <th class="run-pos-rate">RUNNER</th>
+                  <th class="run-pos-rate">RUNS</th>
+                  <!-- <th class="run-pos-rate">RATE</th> -->
+                  <th class="run-pos-rate">AMOUNT</th>
+                  <th class="run-pos-rate">p/l</th>
+                  <th class="run-pos-rate">MODE</th>
+                </tr>
+              </thead>
+              <tbody class="table mb-0" *ngIf="bookmaker == undefined || bookmaker.length == 0">
+                <tr>
+                  <td colspan="5" class="text-dark text-center">No Data</td>
+                </tr>
+              </tbody>
+              <tbody class="table mb-0 table_border" *ngIf="bookmaker != undefined || bookmaker.length != 0">
+                <tr *ngFor="let bet of bookmaker" [ngClass]="{ backcolortr: bet.isBack == '0', laycolortr: bet.isBack == '1' }">
+                  <td class="text-dark">{{ bet.selectionName }}</td>
+                  <td class="text-dark">{{ bet.Odds | number : '1.0' }}</td>
+                  <td class="text-dark">{{ bet.Stack }}</td>
+                  <!-- <td class="text-dark">{{ bet.MstDate | date : 'medium' }}</td> -->
+                  <td class="text-dark">{{ bet.P_L }}</td>
+                  <td class="bet-place-tbl-td session-value-box-color">@if(bet.isBack == '0'){ LAGAI } @else { KHAI }</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- tied -->
+        <div class="row scroll-form custom-markets-divs" style="padding-top: 0px" id="fancy-bet" *ngIf="tied.length">
+          <div class="table-responsive">
+            <table class="table table-bordered" style="table-layout: auto">
+              <thead>
+                <tr>
+                  <th colspan="5" class="bet-place-tbl-th market_type_row market-name-row-color">
+                    <div class="d-flex justify-content-between align-items-center">
+                      <div class="fs-12 d-flex align-items-center">TIED BETS ( {{ tied.length }} )</div>
+                      <div>
+                        <img src="../../assets/image/arrow_down.png" width="18px" class="arrow_down" />
+                      </div>
+                    </div>
+                  </th>
+                </tr>
+                <tr>
+                  <th class="run-pos-rate">RUNNER</th>
+                  <th class="run-pos-rate">RUNS</th>
+                  <!-- <th class="run-pos-rate">RATE</th> -->
+                  <th class="run-pos-rate">AMOUNT</th>
+                  <th class="run-pos-rate">p/l</th>
+                  <th class="run-pos-rate">MODE</th>
+                </tr>
+              </thead>
+              <tbody class="table mb-0" *ngIf="tied == undefined || tied.length == 0">
+                <tr>
+                  <td colspan="5" class="text-dark text-center">No Data</td>
+                </tr>
+              </tbody>
+              <tbody class="table mb-0 table_border" *ngIf="tied != undefined || tied.length != 0">
+                <tr *ngFor="let bet of tied" [ngClass]="{ backcolortr: bet.isBack == '0', laycolortr: bet.isBack == '1' }">
+                  <td class="text-dark">{{ bet.selectionName }}</td>
+                  <td class="text-dark">{{ bet.Odds | number : '1.0' }}</td>
+                  <td class="text-dark">{{ bet.Stack }}</td>
+                  <!-- <td class="text-dark">{{ bet.MstDate | date : 'medium' }}</td> -->
+                  <td class="text-dark">{{ bet.P_L }}</td>
+                  <td class="bet-place-tbl-td session-value-box-color">@if(bet.isBack == '0'){ LAGAI } @else { KHAI }</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- To Win the Toss -->
+        <div class="row scroll-form custom-markets-divs" style="padding-top: 0px" id="fancy-bet" *ngIf="toWinTheToss.length">
+          <div class="table-responsive">
+            <table class="table table-bordered" style="table-layout: auto">
+              <thead>
+                <tr>
+                  <th colspan="5" class="bet-place-tbl-th market_type_row market-name-row-color">
+                    <div class="d-flex justify-content-between align-items-center">
+                      <div class="fs-12 d-flex align-items-center">To Win the Toss ( {{ toWinTheToss.length }} )</div>
+                      <div>
+                        <img src="../../assets/image/arrow_down.png" width="18px" class="arrow_down" />
+                      </div>
+                    </div>
+                  </th>
+                </tr>
+                <tr>
+                  <th class="run-pos-rate">RUNNER</th>
+                  <th class="run-pos-rate">RUNS</th>
+                  <!-- <th class="run-pos-rate">RATE</th> -->
+                  <th class="run-pos-rate">AMOUNT</th>
+                  <th class="run-pos-rate">p/l</th>
+                  <th class="run-pos-rate">MODE</th>
+                </tr>
+              </thead>
+              <tbody class="table mb-0" *ngIf="toWinTheToss == undefined || toWinTheToss.length == 0">
+                <tr>
+                  <td colspan="5" class="text-dark text-center">No Data</td>
+                </tr>
+              </tbody>
+              <tbody class="table mb-0 table_border" *ngIf="toWinTheToss != undefined || toWinTheToss.length != 0">
+                <tr *ngFor="let bet of toWinTheToss" [ngClass]="{ backcolortr: bet.isBack == '0', laycolortr: bet.isBack == '1' }">
+                  <td class="text-dark">{{ bet.selectionName }}</td>
+                  <td class="text-dark">{{ bet.Odds | number : '1.0' }}</td>
+                  <td class="text-dark">{{ bet.Stack }}</td>
+                  <!-- <td class="text-dark">{{ bet.MstDate | date : 'medium' }}</td> -->
+                  <td class="text-dark">{{ bet.P_L }}</td>
+                  <td class="bet-place-tbl-td session-value-box-color">@if(bet.isBack == '0'){ LAGAI } @else { KHAI }</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <!-- goals -->
+        <div class="row scroll-form custom-markets-divs" style="padding-top: 0px" id="fancy-bet" *ngIf="goals.length">
+          <div class="table-responsive">
+            <table class="table table-bordered" style="table-layout: auto">
+              <thead>
+                <tr>
+                  <th colspan="6" class="bet-place-tbl-th market_type_row market-name-row-color">
+                    <div class="d-flex justify-content-between align-items-center">
+                      <div class="fs-12 d-flex align-items-center">SESSION BETS ( {{ goals.length }} )</div>
+                      <div>
+                        <img src="../../assets/image/arrow_down.png" width="18px" class="arrow_down" />
+                      </div>
+                    </div>
+                  </th>
+                </tr>
+                <tr>
+                  <th class="run-pos-rate">RUNNER</th>
+                  <th class="run-pos-rate">RUNS</th>
+                  <th class="run-pos-rate">RATE</th>
+                  <th class="run-pos-rate">AMOUNT</th>
+                  <th class="run-pos-rate">p/l</th>
+                  <th class="run-pos-rate">MODE</th>
+                </tr>
+              </thead>
+              <tbody class="table mb-0" *ngIf="goals == undefined || goals.length == 0">
+                <tr>
+                  <td colspan="5" class="text-dark text-center">No Data</td>
+                </tr>
+              </tbody>
+              <tbody class="table mb-0" *ngIf="goals != undefined || goals.length != 0">
+                <tr *ngFor="let bet of goals" [ngClass]="{ backcolortr: bet.isBack == '0', laycolortr: bet.isBack == '1' }">
+                  <td class="text-dark">{{ bet.selectionName }}</td>
+                  <td class="text-dark">{{ bet.Odds | number : '1.0' }}</td>
+                  <td class="text-dark">{{ bet.volume }}</td>
+                  <td class="text-dark">{{ bet.Stack }}</td>
+                  <!-- <td class="text-dark">{{ bet.MstDate | date : 'medium' }}</td> -->
+                  <td class="text-dark" [ngClass]="bet.P_L > -1 ? 'text-success' : 'text-danger'">{{ bet.P_L }}</td>
+                  <td class="bet-place-tbl-td session-value-box-color">@if(bet.isBack == '0'){ yes } @else { no }</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <!-- goals end -->
+        <!-- *****************************************  -->
+
+        <div class="col-md-6 mx-auto my-2">
+          <owl-carousel-o [options]="customOptions" class="p-0">
+            @for (s of banners; track s) {
+            <ng-template carouselSlide [id]="'poker' + s.id">
+              <!-- <a [routerLink]="'/pokerUrl/game/' + s.id" [title]="s.name" class="p-1 d-block"> -->
+              <a [title]="s.name" class="p-1 d-block">
+                <img [src]="s.image" [alt]="s.name" [title]="s.name" class="d-block w-100 h-130" />
+              </a>
+            </ng-template>
+            }
+          </owl-carousel-o>
+
+          <!-- <div id="carouselExampleInterval" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-inner">
+              <div class="carousel-item active" data-bs-interval="10000">
+                <img src="assets/image/1.jpg" width="130" height="130" class="d-block w-100" alt="..." />
+              </div>
+              <div class="carousel-item" data-bs-interval="2000">
+                <img src="assets/image/2.jpg" width="130" height="130" class="d-block w-100" alt="..." />
+              </div>
+              <div class="carousel-item" data-bs-interval="2000">
+                <img src="assets/image/3.jpg" width="130" height="130" class="d-block w-100" alt="..." />
+              </div>
+              <div class="carousel-item">
+                <img src="assets/image/4.jpg" width="130" height="130" class="d-block w-100" alt="..." />
+              </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleInterval" data-bs-slide="prev">
+              <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+              <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleInterval" data-bs-slide="next">
+              <span class="carousel-control-next-icon" aria-hidden="true"></span>
+              <span class="visually-hidden">Next</span>
+            </button>
+          </div> -->
+          <!-- <img src="assets/image/b3.webp" class="w-100"> -->
+        </div>
+
+        <!-- all upcomming match list -->
+
+        <div class="w-100 container match-index-row mb-5 pb-4">
+          @for (m of matchList; track m) {
+
+          <div class="bg-martets">
+            <a
+              routerLink="/home"
+              [queryParams]="{ nav: true, navMarketid: m.marketid, navMatchid: m.matchid, navSportid: m.sportid }"
+              title="{{ m.matchName }}"
+              class="text-decoration-none">
+              <div class="row" style="padding-top: 15px">
+                <div class="col-xs-12 top-time-dtl in-play-right-box-color d-md-none">
+                  {{ m.MstDate | date : 'mediumDate' : 'IST' }}&nbsp;&nbsp;{{ m.MstDate | date : 'shortTime' : 'IST' }}
+                </div>
+                <div class="col-md-10 col-lg-10 col-sm-9 col-xs-12 in-play-row-left d-flex align-items-center p-0">
+                  <div class="match-detail-container d-flex" style="padding: 15px 10px">
+                    <div class="cricket-button cricket-button-new-b d-flex align-items-center justify-content-center">
+                      <img src="../../assets/image/{{ m.sportname }}.webp" height="80" style="transform: scale(1.2)" />
+                    </div>
+                    <div class="match-title">
+                      <p class="team-name-font-color">
+                        <span class="fw-bold">{{ m.matchName }}</span>
+                        <span class="d-block fs-11"> ({{ m.series_name }}) </span>
+                      </p>
+                      <div class="match-info">
+                        <p class="fs-13 mb-0">Match Bets : {{ m.match_bets_count }}</p>
+                        <p class="mb-0">
+                          <span class="inplay_txt blinking-inplay" *ngIf="m?.inPlay" style="color: red">In-Play</span>
+                        </p>
+                        <p class="mb-0">
+                          Session Bets :
+                          {{ m.session_bets_count }}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-2 col-lg-2 d-none d-md-block in-play-row-right in-play-right-box-color align-content-center">
+                  <div class="match-time-dtl">
+                    <p class="match-time-dtl-date">
+                      {{ m.MstDate | date : 'mediumDate' : 'IST' }}
+                    </p>
+                    <!-- <p class="match-time-dtl-mounth">November</p> -->
+                    <p class="match-time-dtl-mounth">
+                      {{ m.MstDate | date : 'shortTime' : 'IST' }}
+                    </p>
+                    <p></p>
+                  </div>
+                </div>
+              </div>
+            </a>
+          </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="Matched-Unmatched" tabindex="-1" role="dialog" aria-labelledby="scrollableModalTitle" class="modal fade" aria-hidden="true">
+    <div class="modal-dialog matched-unmatched-table">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h4 class="modal-title text-center">My Bet</h4>
+          <button type="button" data-bs-dismiss="modal" aria-hidden="true" class="close" (click)="showBetsModel()">×</button>
+        </div>
+        <div class="modal-body p-1">
+          <div class="panel-body">
+            <div class="tab-content pt-1">
+              <div class="tab-pane match-unmatch-table active">
+                <div class="table-responsive">
+                  <table class="table mb-0">
+                    <thead>
+                      <tr>
+                        <th>runners</th>
+                        <th>odds</th>
+                        <th>stakes</th>
+                        <th>p/l</th>
+                      </tr>
+                    </thead>
+                    <!---->
+                  </table>
+                  <!---->
+                  <table class="table mb-0" *ngIf="bets == undefined || bets.length == 0">
+                    <tr>
+                      <td colspan="4" class="text-dark text-center">No Data</td>
+                    </tr>
+                  </table>
+                  <table class="table mb-0" *ngIf="bets != undefined || bets.length != 0">
+                    <tr *ngFor="let bet of bets" [ngClass]="{ back: bet.isBack == '0', lay: bet.isBack == '1' }">
+                      <td class="text-dark" style="font-size: 10px">{{ bet.selectionName }}</td>
+                      <td class="text-dark">{{ bet.Odds | number : '1.0' }}</td>
+                      <td class="text-dark">{{ bet.Stack }}</td>
+                      <td class="text-dark" [ngClass]="bet.P_L > -1 ? 'text-success' : 'text-danger'">
+                        {{ bet.P_L }}
+                      </td>
+                    </tr>
+                  </table>
+                  <!---->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="bookModel" tabindex="-1" role="dialog" aria-labelledby="scrollableModalTitle" class="modal fade" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable matched-unmatched-table">
+      <div class="modal-content">
+        <div class="modal-header bg-light py-1">
+          <h4 class="modal-title text-center text-dark fs-14">Session Book</h4>
+          <button type="button" data-bs-dismiss="modal" aria-hidden="true" class="btn btn-light btn-sm rounded-circle" (click)="deactiveModel()">
+            <img src="../../assets/image/close.png" width="12px" class="close_icon" />
+          </button>
+        </div>
+        <div class="modal-body p-1">
+          <div class="panel-body">
+            <div class="tab-content pt-0">
+              <div class="tab-pane match-unmatch-table active">
+                <div class="table-responsive">
+                  <table class="table mb-0 table-bordered">
+                    <thead>
+                      <tr>
+                        <th class="w-50 bg-transparent">Runs</th>
+                        <th class="w-50 bg-transparent">AMOUNT</th>
+                      </tr>
+                    </thead>
+                    <tbody *ngIf="books.length != 0">
+                      <tr *ngFor="let book of books" [ngClass]="book.value > -1 ? 'lagai_box' : 'khai_box'">
+                        <td class="w-50 bg-transparent border-end">{{ book.odds }}</td>
+                        <td class="w-50 bg-transparent">
+                          <span [ngClass]="book.value > -1 ? 'text-success' : 'text-danger'">{{ book.value }}</span>
+                        </td>
+                      </tr>
+                    </tbody>
+                    <tbody *ngIf="books.length == 0">
+                      <tr>
+                        <td colspan="4" class="text-center">No real-time records found</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                  <!---->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

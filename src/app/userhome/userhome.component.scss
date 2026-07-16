@@ -1,0 +1,69 @@
+@media (min-width: 1200px) {
+  .container {
+    width: 1170px;
+  }
+}
+.h-130 {
+  height: 130px;
+}
+// .vertical_mid {
+//   height: 100%;
+//   display: table-cell;
+//   vertical-align: middle;
+// }
+.dashboard_content .card-1:hover {
+  background-color: #fff !important;
+  color: var(--body-color-primary) !important;
+}
+.card {
+  background-color: #505050;
+  border-radius: 50px;
+  font-family: open sans, sans-serif !important;
+  height: 70px;
+  margin: 1rem auto;
+  position: relative;
+  width: 230px;
+  text-align: center;
+  display: block;
+  padding: 18px;
+  font-size: 18px;
+  letter-spacing: 2px;
+  line-height: 2;
+  color: #fff !important;
+}
+
+.card-1:hover {
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25), 0 4px 4px rgba(0, 0, 0, 0.22);
+  background: #fff;
+  text-decoration: none !important;
+  color: var(--body-color-primary) !important;
+}
+.card-1:hover svg path {
+  fill: var(--body-color-primary);
+}
+svg:not(:root) {
+  overflow: hidden;
+}
+.span-btn {
+  height: 35px;
+  width: auto;
+  margin-left: 5px;
+}
+.mt-25px {
+  margin-top: 25px;
+}
+img.svg_img {
+  height: 35px;
+  filter: var(--filter_img);
+}
+@media (max-width: 767.9px) {
+  .mt-25px {
+    margin-top: 0px;
+  }
+  .card {
+    margin: 5px auto;
+  }
+  .h-130 {
+    height: 100px;
+  }
+}

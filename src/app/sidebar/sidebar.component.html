@@ -1,0 +1,191 @@
+<div class="left-side-menu">
+  <div id="sidebar-menu">
+    <div class="d-none mobile-logo">
+      <a routerLink="/home" (click)="showSide()">
+        <img class="syslogo22 img-fluid" [src]="api?.domain?.logo" />
+      </a>
+    </div>
+
+    <ul id="side-menu" class="options list-unstyled">
+      <li class="nav-item">
+        <a class="nav-link active">
+          <span>
+            <img src="assets/img/login/sports.png" class="sports-img" />
+            <span class="btntext ms-2">All Sports</span>
+          </span>
+        </a>
+      </li>
+      <hr class="mt-0" />
+
+      <li *ngFor="let sport of sportMenu | orderBy : ['order']">
+        <a data-bs-toggle="collapse" (click)="showSide()" routerLink="{{ sport.url }}" [queryParams]="sport.qr" role="button" aria-expanded="false" aria-controls="collapseExample">
+          <span>
+            <img class="dash-icon" src="{{ sport.image }}" />
+            <span> {{ sport.name }} </span>
+          </span>
+          <span class="fa fa-plus rightAngle"></span>
+        </a>
+      </li>
+    </ul>
+    <div class="left-slider title-bar">
+      <div class="w-100">
+        <!-- live casino start-->
+        <div class="title">
+          <h3>Live Casino</h3>
+        </div>
+        <div class="game-slider">
+          <div class="row g-2">
+            <div class="col-12">
+              <a routerLink="/dreamCasino/game/ezg_speedroulette">
+                <div class="game-item">
+                  <div class="thumb">
+                    <img loading="lazy" alt="" src="assets/img/login/ls1.jpg" class="responsive-img" />
+                  </div>
+                  <div class="play-btn">
+                    <a routerLink="/dreamCasino/game/ezg_speedroulette">Casino Play</a>
+                  </div>
+                </div>
+              </a>
+            </div>
+            <div class="col-12">
+              <a routerLink="/dreamCasino/game/sbe_aviator">
+                <div class="game-item">
+                  <div class="thumb">
+                    <img loading="lazy" alt="" src="assets/img/login/ls2.jpg" class="responsive-img" />
+                  </div>
+                  <div class="play-btn">
+                    <a routerLink="/dreamCasino/game/sbe_aviator">Aviator Play</a>
+                  </div>
+                </div>
+              </a>
+            </div>
+            <div class="col-12">
+              <a routerLink="/dreamCasino/game/evo_topcardlobby">
+                <div class="game-item">
+                  <div class="thumb">
+                    <img loading="lazy" alt="" src="assets/img/login/ls4.jpg" class="responsive-img" />
+                  </div>
+                  <div class="play-btn">
+                    <a routerLink="/dreamCasino/game/evo_topcardlobby">Evolution Play</a>
+                  </div>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+        <!-- live casino end -->
+      </div>
+    </div>
+  </div>
+</div>
+<div class="right-bar">
+  <div class="user_header">
+    <div class="user_header_info">
+      <div class="user_header_autor">
+        <img src="assets/img/login/icon-user.png" />
+        <span>
+          username <br />
+          <small class="ng-star-inserted fs-13"> {{ userData?.mstrname }} </small>
+        </span>
+      </div>
+      <a>view</a>
+    </div>
+    <div class="user_btns"><button class="btn_pl">Profit Loss</button><button class="btn_statement">Statements</button></div>
+  </div>
+  <div class="user-menus">
+    <ul class="list-unstyled p-0 m-0">
+      <li>
+        <a routerLink="/change-password" class="waves-effect waves-light" (click)="toggleRight()"> <i class="far fa-user-edit"></i> <span> Edit Password</span> </a>
+      </li>
+      <li>
+        <a routerLink="/account-statement" class="waves-effect waves-light" (click)="toggleRight()"> <i class="far fa-file-user"></i> <span>Account Statement</span> </a>
+      </li>
+      <li>
+        <a routerLink="/profit-loss" class="waves-effect waves-light" (click)="toggleRight()"> <i class="far fa-chart-pie"></i> <span>Game Report</span> </a>
+      </li>
+      <li>
+        <a routerLink="/stake-value" class="waves-effect waves-light" (click)="toggleRight()"> <i class="far fa-calendar-edit"></i> <span>Edit Stack</span> </a>
+      </li>
+      <li>
+        <a routerLink="/bet-history" class="waves-effect waves-light" (click)="toggleRight()"> <i class="far fa-book-spells"></i> <span>Bet History</span> </a>
+      </li>
+      <li>
+        <a routerLink="/login-history" class="waves-effect waves-light" (click)="toggleRight()"> <i class="far fa-book-spells"></i> <span>Login History</span> </a>
+      </li>
+      <li>
+        <a routerLink="/password-history" class="waves-effect waves-light" (click)="toggleRight()"> <i class="far fa-book-spells"></i> <span>Password History</span> </a>
+      </li>
+
+      <li *ngIf="showDeposit">
+        <a routerLink="/withdraw" class="waves-effect waves-light" (click)="toggleRight()"> <i class="far fa-landmark"></i> <span>Withdraw</span> </a>
+      </li>
+      <li *ngIf="showDeposit">
+        <a routerLink="/deposit" class="waves-effect waves-light" (click)="toggleRight()"> <i class="far fa-landmark"></i> <span>Deposit</span> </a>
+      </li>
+      <li *ngIf="showDeposit">
+        <a routerLink="/request" class="waves-effect waves-light border-0" (click)="toggleRight()"> <i class="far fa-file-user"></i> <span>Request</span> </a>
+      </li>
+    </ul>
+
+    <div class="w-100 text-center pt-3">
+      <a (click)="logout()" (click)="toggleRight()" class="w-100">
+        <button class="btn btn-danger logout px-5"><i class="fas fa-sign-out pe-2"></i> <span>logout</span></button>
+      </a>
+    </div>
+  </div>
+</div>
+<div class="leftbar-overlay" (click)="showSide()"></div>
+<div class="rightbar-overlay" (click)="toggleRight()"></div>
+
+<div class="modal fade" id="viewOpenBetsModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div><span class="font-weight-bold text-color">Open Bets</span><br /></div>
+        <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="row">
+          <div class="table-responsive">
+            <table class="table mb-0">
+              <thead>
+                <tr>
+                  <th>Match</th>
+                  <th>Market</th>
+                  <th>Odds</th>
+                  <th>Stakes</th>
+                  <th>Date</th>
+                  <th>P/L</th>
+                </tr>
+              </thead>
+
+              <!---->
+              <tbody class="table mb-0" *ngIf="bets == undefined || bets?.length == 0">
+                <tr>
+                  <td colspan="4" class="text-dark text-center">No Data</td>
+                </tr>
+              </tbody>
+              <tbody class="table mb-0" *ngIf="bets != undefined || bets?.length != 0">
+                <tr *ngFor="let bet of bets" [ngClass]="{ back: bet.isBack == '0', lay: bet.isBack == '1' }">
+                  <td class="text-dark">{{ bet.matchName }}</td>
+                  <td class="text-dark">{{ bet.marketName }}</td>
+                  <td class="text-dark">{{ bet.Odds | number : '1.0' }}</td>
+                  <td class="text-dark">{{ bet.Stack }}</td>
+                  <td class="text-dark">{{ bet.MstDate | date : 'medium' }}</td>
+                  <td class="text-dark" [ngClass]="bet.P_L > -1 ? 'text-success' : 'text-danger'">{{ bet.P_L }}</td>
+                </tr>
+              </tbody>
+            </table>
+            <!---->
+          </div>
+        </div>
+      </div>
+      <!-- <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+              <button type="button" class="btn btn-primary">Save changes</button>
+          </div> -->
+    </div>
+  </div>
+</div>

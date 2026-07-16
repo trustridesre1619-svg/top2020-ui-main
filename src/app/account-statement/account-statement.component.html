@@ -1,0 +1,118 @@
+<div id="wrapper">
+  <app-header></app-header>
+  <div class="content-page m-0 mt-3 mt-md-0">
+    <div class="content">
+      <div class="container">
+        <div class="account-ui">
+          <!-- <div class="card-headings d-flex">
+            <h2 class="m-0">Account Statement</h2>
+            <div class="ms-auto ms-auto align-self-end">
+              <button class="filter-btn btn"><img src="assets/img/login/icon-filter.png" /> Filter</button>
+            </div>
+          </div> -->
+          <div class="">
+            <div id="filter" class="w-100">
+              <div class="row g-2 align-items-center" *ngIf="showFilter">
+                <div class="col-md-2 col-6 mb-sm-1">
+                  <input name="date" type="date" [(ngModel)]="params.from_date" autocomplete="off" placeholder="Select Date" class="form-control" />
+                </div>
+                <div class="col-md-2 col-6 mb-sm-1">
+                  <input name="date" type="date" autocomplete="off" [(ngModel)]="params.to_date" placeholder="Select Date" class="form-control" />
+                </div>
+
+                <div class="col-md-2 col-6 mb-sm-1">
+                  <div class="input-group">
+                    <select class="form-control" [(ngModel)]="params.type">
+                      <option value="all">All</option>
+                      <option value="1">Ledger</option>
+                      <option value="2">Commission</option>
+                      <!-- <option value="3">Settlement</option> -->
+                      <option value="4">Credit Limit</option>
+                    </select>
+                    <div class="input-group-append p-0">
+                      <button class="btn-download">
+                        <img src="./assets/image/cloud.png" width="24px" />
+                      </button>
+                    </div>
+                    <!---->
+                  </div>
+                </div>
+
+                <div class="col-md-3 col-6 mb-sm-1">
+                  <button class="btn btn-get waves-effect waves-light" (click)="init()">Search</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-bordered table-striped">
+              <thead>
+                <tr>
+                  <!-- <th class="text-center">#</th> -->
+                  <th class="text-center">Date</th>
+                  <th class="text-center">Entry</th>
+                  <th class="text-center">Debit</th>
+                  <th class="text-center">Credit</th>
+                  <th class="text-center" *ngIf="showFilter">Balance</th>
+                </tr>
+              </thead>
+              <tbody>
+                <ng-container *ngFor="let d of data | paginate : pagination; let i = index">
+                  <tr>
+                    <!-- <td class="text-center">{{ i + 1 }}</td> -->
+                    <td class="text-center" *ngIf="!showFilter">{{ d.modified_MstDate | date : 'dd MMM yy ' : 'IST' }}</td>
+                    <td class="text-center" *ngIf="showFilter">{{ d.Sdate | date : 'dd MMM yy ' : 'IST' }}</td>
+                    <td class="">
+                      <div>
+                        <a class="text-white" [routerLink]="[d.matchid]" *ngIf="!showFilter">{{ d.MatchName }}</a>
+                        <a
+                          class="text-white"
+                          [queryParams]="{
+                            matchId: d.matchId,
+                            marketId: d.marketId,
+                            userId: d.userId,
+                            username: d.mstrUserId,
+                            fancyId: d.fancyId,
+                            type: 'pl'
+                          }"
+                          [routerLink]="d.matchId ? '/bet-history' : null"
+                          *ngIf="showFilter"
+                          >{{ d.Narration }}</a
+                        >
+                      </div>
+                    </td>
+                    <td class="text-center">
+                      <span class="debit">{{ d.Debit }}</span>
+                    </td>
+                    <td class="text-center">
+                      <span class="credit">{{ d.Credit }}</span>
+                    </td>
+                    <td class="text-center" *ngIf="showFilter">{{ d.balance }}</td>
+                  </tr>
+                </ng-container>
+                <tr *ngIf="showFilter && data.length > 0">
+                  <td colspan="2"></td>
+                  <td class="text-center">Opening balance</td>
+                  <td colspan="1"></td>
+                  <td>{{ openingBalance }}</td>
+                </tr>
+                <tr role="row" class="b-table-empty-row" *ngIf="data.length === 0">
+                  <td colspan="6" role="cell" class="">
+                    <div role="alert" aria-live="polite">
+                      <div class="text-center my-2">There are no records to show</div>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <br />
+            <div class="text-center">
+              <pagination-controls (pageChange)="init($event)" [autoHide]="true"> </pagination-controls>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- <app-footer></app-footer> -->
+</div>

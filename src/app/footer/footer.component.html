@@ -1,0 +1,170 @@
+<div class="content-page footer-content">
+  <div class="row">
+    <div id="footer-main" class="col-lg-9 d-col-9">
+      <div class="footer1">
+        <div class="links pt-4">
+          <ul class="m-0 px-2 list-unstyled d-flex flex-wrap justify-content-center align-items-center">
+            <li>
+              <a href="javascript:void(0)"> About us </a>
+            </li>
+            <li>
+              <a href="javascript:void(0)"> Help </a>
+            </li>
+            <li>
+              <a href="javascript:void(0)"> Security </a>
+            </li>
+            <li>
+              <a href="javascript:void(0)"> Game Rules </a>
+            </li>
+            <li>
+              <a href="javascript:void(0)"> Terms and Conditions </a>
+            </li>
+            <li>
+              <a href="javascript:void(0)"> Responsible Gambling </a>
+            </li>
+          </ul>
+        </div>
+        <!-- social link start -->
+        <div class="w-100 mx-auto t-blue rounded-pill d-flex py-3">
+          <div class="mx-auto t-blue rounded-pill d-flex">
+            <ul class="m-0 px-1 py-0 px-md-3 d-flex align-items-center list-unstyled social_link">
+              <li *ngIf="api.domain?.facebook">
+                <a href="{{ api.domain?.facebook }}" target="_blank" class="px-1 h4 facebook">
+                  <img src="assets/img/login1/facebook.png" alt="facebook" />
+                </a>
+              </li>
+              <li *ngIf="api.domain?.instagram">
+                <a href="{{ api.domain?.instagram }}" target="_blank" class="px-1 h4 instagram">
+                  <img src="assets/img/login1/instagram.png" alt="Instagram" />
+                </a>
+              </li>
+              <li *ngIf="api.domain?.telegram">
+                <a href="{{ api.domain?.telegram }}" target="_blank" class="px-1 h4 telegram">
+                  <img src="assets/img/login1/telegram.png" alt="telegram" />
+                </a>
+              </li>
+              <li *ngIf="api.domain?.mobile" class="ms-auto text-warning">
+                <a href="https://wa.me/{{ api.domain?.mobile }}" target="_blank" class="px-1 h4 whatsapp rounded-pill">
+                  <img src="assets/img/login1/whatsapp.png" alt="WhatsAPP" />
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <ul class="ms-auto mb-0 px-1 py-0 px-md-3 d-flex list-unstyled">
+            <li class="ms-2 text-warning" *ngIf="api.domain?.mobile">
+              <span class="me-2">Contact No. :-</span>
+              <span>{{ api.domain?.mobile }}</span>
+            </li>
+          </ul>
+        </div>
+        <!-- social link end -->
+        <div class="icons d-flex justify-content-center align-items-center pt-1">
+          <a href="javascript:void(0)" class="ms-2">
+            <img ngSrc="assets/img/login/18plus.png" width="50" height="50" />
+          </a>
+          <a href="javascript:void(0)" class="ms-2">
+            <img ngSrc="assets/img/login/gamecare.png" width="50" height="50" />
+          </a>
+          <a href="javascript:void(0)" class="ms-2">
+            <img ngSrc="assets/img/login/gt.png" width="50" height="50" />
+          </a>
+        </div>
+        <div class="copyright text-center py-3">
+          <a class="title fs-12 text-white text-decoration-none">© Copyright 2023, All Rights Reserved </a>
+        </div>
+      </div>
+    </div>
+    <div class="col"></div>
+  </div>
+</div>
+
+<div class="bottom-tabs d-lg-none">
+  <ul>
+    <li class="truncate">
+      <a id="home-tab" routerLink="/home" routerlinkactive="active-menu">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18.372" height="17.153" viewBox="0 0 18.372 17.153">
+          <g id="Group_396" data-name="Group 396" transform="translate(-0.045 0.003)">
+            <g id="Group_395" data-name="Group 395">
+              <path
+                id="Path_185"
+                data-name="Path 185"
+                d="M18.11,24.8l-2.791-2.791V18.781a1.056,1.056,0,0,0-2.111,0v1.113L11.13,17.815a2.777,2.777,0,0,0-3.84,0L.31,24.8A1.056,1.056,0,0,0,1.8,26.291l6.979-6.98a.623.623,0,0,1,.854,0l6.98,6.98a1.056,1.056,0,0,0,1.5-1.491Z"
+                transform="translate(-0.001 -17.047)"
+                fill="#333"></path>
+              <path
+                id="Path_186"
+                data-name="Path 186"
+                d="M75.652,127.9a.518.518,0,0,0-.733,0l-6.139,6.138a.52.52,0,0,0-.152.367v4.477a1.9,1.9,0,0,0,1.9,1.9h3.04v-4.707H77v4.707h3.04a1.9,1.9,0,0,0,1.9-1.9V134.4a.518.518,0,0,0-.152-.367Z"
+                transform="translate(-66.075 -123.632)"
+                fill="#333"></path>
+            </g>
+          </g>
+        </svg>
+        Home
+      </a>
+    </li>
+    <li id="inplay-tab" class="truncate">
+      <a routerLink="/in-play" routerlinkactive="active-menu">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24">
+          <path d="M12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm-3 18v-12l10 6-10 6z"></path>
+        </svg>
+        In-Play
+      </a>
+    </li>
+    <li class="truncate">
+      <a routerLink="/bet-history">&nbsp;</a>
+    </li>
+    <li id="wallet-tab" class="big">
+      <a routerLink="/bet-history">
+        <i class="fas fa-file-alt" style="margin: -20px 0px 0px 0px; font-size: 28px"></i>
+      </a>
+    </li>
+    <li class="truncate">
+      <a id="casino-tab" routerLink="/dreamCasino">
+        <svg xmlns="http://www.w3.org/2000/svg" id="Layer_2" data-name="Layer 2" width="18" height="18" viewBox="0 0 17.927 17.927">
+          <g id="_1" data-name="1">
+            <path
+              id="Path_159"
+              data-name="Path 159"
+              d="M8.964,17.927a8.964,8.964,0,1,1,8.964-8.964,8.964,8.964,0,0,1-8.964,8.964Zm0-17.2A8.232,8.232,0,1,0,17.2,8.964,8.232,8.232,0,0,0,8.964.732Z"
+              fill="#242424"></path>
+            <path
+              id="Path_160"
+              data-name="Path 160"
+              d="M59.172,64.294a5.122,5.122,0,1,1,5.122-5.122A5.122,5.122,0,0,1,59.172,64.294Zm0-9.512a4.39,4.39,0,1,0,4.39,4.39A4.39,4.39,0,0,0,59.172,54.782Z"
+              transform="translate(-50.209 -50.209)"
+              fill="#242424"></path>
+            <rect id="Rectangle_44" data-name="Rectangle 44" width="1.402" height="1.402" transform="translate(8.262 1.951)" fill="#242424"></rect>
+            <rect id="Rectangle_45" data-name="Rectangle 45" width="2.053" height="3.191" transform="translate(15.325 7.744)" fill="#242424"></rect>
+            <rect id="Rectangle_46" data-name="Rectangle 46" width="2.053" height="3.191" transform="translate(0.65 7.744)" fill="#242424"></rect>
+            <rect id="Rectangle_47" data-name="Rectangle 47" width="2.053" height="3.191" transform="matrix(0.512, 0.859, -0.859, 0.512, 13.618, 13.943)" fill="#242424"></rect>
+            <path id="Path_161" data-name="Path 161" d="M46.211,11.61l1.323,2.276-2.741,1.635L43.47,13.244Z" transform="translate(-40.38 -10.785)" fill="#242424"></path>
+            <rect id="Rectangle_48" data-name="Rectangle 48" width="2.053" height="3.191" transform="matrix(-0.512, 0.859, -0.859, -0.512, 7.153, 15.577)" fill="#242424"></rect>
+            <path id="Path_162" data-name="Path 162" d="M154.286,15.96l-1.256,1.967,2.741,1.635,1.255-1.967Z" transform="translate(-142.154 -14.826)" fill="#242424"></path>
+            <rect id="Rectangle_49" data-name="Rectangle 49" width="1.402" height="1.402" transform="translate(8.262 15.122)" fill="#242424"></rect>
+            <rect id="Rectangle_50" data-name="Rectangle 50" width="1.395" height="1.395" transform="translate(14.865 4.887) rotate(59.826)" fill="#242424"></rect>
+            <rect id="Rectangle_51" data-name="Rectangle 51" width="1.395" height="1.395" transform="translate(3.561 11.541) rotate(59.826)" fill="#242424"></rect>
+            <rect id="Rectangle_52" data-name="Rectangle 52" width="1.402" height="1.402" transform="translate(4.235 5.666) rotate(120.27)" fill="#242424"></rect>
+            <rect id="Rectangle_53" data-name="Rectangle 53" width="1.402" height="1.402" transform="translate(15.611 12.305) rotate(120.27)" fill="#242424"></rect>
+            <path
+              id="Path_163"
+              data-name="Path 163"
+              d="M102.231,83.124v-.845a2.909,2.909,0,0,1-1.411-.383l.235-.818a2.753,2.753,0,0,0,1.358.383c.549,0,.924-.27.924-.688,0-.392-.3-.645-.95-.88-.914-.33-1.506-.748-1.506-1.559a1.516,1.516,0,0,1,1.4-1.48V76h.711v.81a2.79,2.79,0,0,1,1.2.284l-.235.8a2.585,2.585,0,0,0-1.184-.3c-.61,0-.827.313-.827.61,0,.355.313.557,1.053.853.976.366,1.411.837,1.411,1.611a1.588,1.588,0,0,1-1.472,1.55v.9Z"
+              transform="translate(-93.654 -70.598)"
+              fill="#242424"></path>
+          </g>
+        </svg>
+        <span>Casino</span>
+      </a>
+    </li>
+    <li id="User-tab" class="truncate">
+      <a (click)="toggleRight()">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 16 16">
+          <path id="ic_person_24px" d="M12,12A4,4,0,1,0,8,8,4,4,0,0,0,12,12Zm0,2c-2.67,0-8,1.34-8,4v2H20V18C20,15.34,14.67,14,12,14Z" transform="translate(-4 -4)"></path>
+        </svg>
+        <span class="username">User</span>
+      </a>
+    </li>
+  </ul>
+</div>

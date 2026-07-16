@@ -1,0 +1,260 @@
+body {
+  padding-bottom: 0 !important;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+span {
+  font-family: Roboto, sans-serif;
+}
+
+.btn-disable {
+  cursor: not-allowed;
+  pointer-events: none;
+  color: silver;
+}
+
+.fa-eye-slash {
+  color: #16acab !important;
+}
+
+.error {
+  position: absolute;
+  font-size: 13px;
+}
+
+.logo-size {
+  width: 236px;
+  height: 37px;
+}
+
+.log-height {
+  width: 70%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translateX(-50%) translateY(-50%);
+  border-radius: 15px;
+}
+
+.title {
+  line-height: 136px;
+  margin: auto;
+  text-align: center;
+  border-radius: 13px 13px 0 0;
+}
+
+.log-form {
+  background-color: hsla(0, 0%, 100%, 0.4);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  box-shadow: 0 3px 33px rgba(0, 0, 0, 0.9686274509803922);
+  height: 100%;
+  border-radius: 13px 13px 13px 13px;
+}
+
+.log-form input {
+  border-style: none;
+  border-bottom: 1px solid #000;
+  background: transparent;
+  color: #000;
+  border-radius: 0;
+}
+
+input[type='passwordType']:focus,
+input[type='text']:focus {
+  border-left: 1px solid #294354;
+}
+
+.form-group {
+  margin-top: 5%;
+  margin-bottom: 25px;
+  padding: 0 30px;
+}
+
+.log-form input::-moz-placeholder {
+  color: #000;
+  font-size: 18px;
+}
+
+.log-form input::placeholder {
+  color: #000;
+  font-size: 18px;
+}
+
+.remember-me {
+  margin: 18px 85px 0 200px;
+  width: 110px;
+}
+
+.remember-me input {
+  margin-right: 4px;
+}
+
+.remember-me a {
+  color: #000;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.remember-me a:hover {
+  text-decoration: underline;
+}
+
+.btn-login1 {
+  text-transform: uppercase;
+  width: 60%;
+  border-radius: 52px;
+  transition: 0.2s;
+  cursor: pointer;
+}
+
+.log-form .custom-control-input:checked ~ .custom-control-label:before {
+  background: transparent;
+  border-color: #f85555 !important;
+  background-color: #f85555 !important;
+  font-weight: 600;
+  font-size: medium;
+}
+
+.spin-loader {
+  -webkit-animation-name: spin;
+  animation-name: spin;
+  -webkit-animation-duration: 5s;
+  animation-duration: 5s;
+  -webkit-animation-iteration-count: infinite;
+  animation-iteration-count: infinite;
+  -webkit-animation-timing-function: linear;
+  animation-timing-function: linear;
+}
+
+@-webkit-keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+.download-btn {
+  position: fixed;
+  margin: 0;
+  z-index: 3;
+  border-radius: 50px;
+  text-align: center;
+  bottom: 5%;
+  left: 5%;
+}
+
+.blink {
+  -webkit-animation: blink 1s linear infinite;
+  animation: blink 1s linear infinite;
+}
+
+.android-anchor img {
+  width: 40px;
+}
+
+.login-eye {
+  position: absolute;
+  right: 10px;
+  top: 7px;
+  width: 30px;
+  text-align: center;
+  z-index: 999;
+}
+
+.login-eye i {
+  color: #fff;
+}
+
+.caution {
+  font-size: 10px;
+  margin-bottom: 0;
+  margin-top: 10px;
+  color: #000;
+}
+
+.error {
+  color: red;
+  font-weight: 400;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.betfire {
+  width: 150px;
+  height: 50px;
+}
+
+@media (max-width: 991.98px) {
+  .betfire {
+    width: 150px;
+    height: 40px;
+  }
+  .title {
+    line-height: 80px;
+  }
+  .log-height {
+    width: 86%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translateX(-50%) translateY(-50%);
+    border-radius: 15px;
+  }
+  .logo-section .log-modal {
+    display: none;
+  }
+  .btn-login1 {
+    width: 60%;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .error {
+    position: relative;
+  }
+  .download-btn {
+    right: 5%;
+    left: auto;
+    bottom: 5px;
+  }
+  .logo-section h3 {
+    font-size: 20px;
+  }
+  .logo-section h3 span {
+    display: contents;
+  }
+  .log-form h1 {
+    font-size: 20px;
+  }
+  .log-height {
+    width: 85%;
+  }
+  .log-form h1 span {
+    color: #f85555;
+    display: block;
+    font-size: 1.7rem;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+  .btn-login1 {
+    width: 86%;
+  }
+}

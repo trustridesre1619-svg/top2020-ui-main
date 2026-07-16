@@ -1,0 +1,51 @@
+.offcanvas,
+.offcanvas-xxl,
+.offcanvas-xl,
+.offcanvas-lg,
+.offcanvas-md,
+.offcanvas-sm {
+  --bs-offcanvas-height: 68vh;
+}
+div#offcanvasBottom1 {
+  z-index: 99999;
+}
+.versionclosebtn {
+  background: #1e2d29 !important;
+  display: flex;
+  align-items: center;
+  padding: 10px 14px;
+}
+.versionclosebtn .version {
+  width: 50%;
+}
+.versionclosebtn .version p {
+  color: #fff;
+  margin: 0;
+}
+.versionclosebtn .closebtns {
+  width: 50%;
+  text-align: right;
+}
+.bot-menupop .btnclose {
+  padding: 0;
+  border: none;
+  width: 30px;
+  height: 30px;
+  color: #fff;
+  border-radius: 50px;
+  background: #4bd241;
+}
+.social_link img {
+  width: 35px;
+}
+@media (min-width: 991.9px) {
+  .d-col-9 {
+    flex: 0 0 auto;
+    width: 71%;
+  }
+}
+@media (max-width: 767px) {
+  .footer1 {
+    padding-bottom: 2.5rem;
+  }
+}

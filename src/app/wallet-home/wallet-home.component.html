@@ -1,0 +1,72 @@
+<app-header></app-header>
+<app-sidebar></app-sidebar>
+<div class="content-page">
+    <div class="content">
+        <div class="container-fluid mt-4">
+            <div id="Appheader" class="container">
+                <div class="row">
+                    <nav class="navbar withnav">
+                        <h1 class="text-center w-100 text-white fw-600 mb-0">Wallet</h1>
+                    </nav>
+                    <div id="walletInfo" class="container-fluid d-flex justify-content-center align-items-start">
+                        <ul class="row text-center p-0 mt-2 mb-2">
+                            <li class="col-12 themefourtxt"> ₹0 </li>
+                            <li class="col-12 themefourtxt"> Wallet Balance </li>
+                        </ul>
+                    </div>
+                    <div id="buttonsWD" class="container-fluid d-flex justify-content-around align-items-center w-75">
+                        <a routerLink="/withdraw">
+                            <img src="assets/img/login/atm.png" alt="">
+                            <small>Withdraw</small>
+                        </a>
+                        <a routerLink="/deposit">
+                            <img src="assets/img/login/deposit.png" alt="">
+                            <small>Deposit</small>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="container mt-5 pt-5">
+                <div id="gallery" class="col-md-6 mx-auto">
+
+                    <div id="carouselExampleInterval" class="carousel slide" data-bs-ride="carousel">
+                        <div class="carousel-inner">
+                            <div class="carousel-item active" data-bs-interval="10000">
+                                <img src="assets/img/login/w1.png" class="d-block w-100" alt="...">
+                            </div>
+                            <div class="carousel-item" data-bs-interval="2000">
+                                <img src="assets/img/login/w2.jpg" class="d-block w-100" alt="...">
+                            </div>
+                            <div class="carousel-item" data-bs-interval="2000">
+                                <img src="assets/img/login/w3.jpg" class="d-block w-100" alt="...">
+                            </div>
+                            <div class="carousel-item" data-bs-interval="2000">
+                                <img src="assets/img/login/w4.png" class="d-block w-100" alt="...">
+                            </div>
+                            <div class="carousel-item" data-bs-interval="2000">
+                                <img src="assets/img/login/w5.jpg" class="d-block w-100" alt="...">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="assets/img/login/w6.png" class="d-block w-100" alt="...">
+                            </div>
+                        </div>
+                        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleInterval"
+                            data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Previous</span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleInterval"
+                            data-bs-slide="next">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Next</span>
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<app-footer></app-footer>

@@ -1,0 +1,31 @@
+{
+  "easyDeployment.config": {
+    "configurations": [
+      {
+        "name": "top2020",
+        "local": {
+          "projectPath": ".",
+          "buildCmd": "ng build --configuration production",
+          "outputDir": "dist/demo-ui",
+          "exclude": []
+        },
+        "remote": {
+          "deploymentPath": "/var/www/top2020-ui",
+          "backupOriginalFiles": false,
+          "backupTo": "~/backup/top2020-ui",
+          "deleteOriginalFiles": true,
+          "postCmd": ""
+        },
+        "ssh": {
+          "host": "13.204.28.80",
+          "port": 22,
+          "username": "root",
+          "password": "pd388gyQI4MAE8Yf5"
+        }
+      }
+    ]
+  },
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "angular.enable-strict-mode-prompt": false
+}

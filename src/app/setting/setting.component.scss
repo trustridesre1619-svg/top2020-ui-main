@@ -1,0 +1,101 @@
+.setting-inner a {
+  display: inline-flex;
+  text-decoration: none !important;
+}
+.set-box {
+  width: 150px;
+  height: auto;
+  background-color: #fff;
+  box-shadow: 0 0 15px 5px #e4e4e4;
+  text-align: center;
+  cursor: pointer;
+}
+.set-box img {
+  height: 60px;
+  width: auto;
+  margin: 15px auto;
+}
+.set-box .set-name {
+  position: relative;
+  color: #464242;
+}
+.set-box .set-name:before {
+  content: '';
+  display: block;
+  height: 2px;
+  width: 50px;
+  position: absolute;
+  right: 50px;
+  top: -5px;
+  background-color: #ddd;
+}
+.set-box-center {
+  margin: 0 15px;
+}
+.mb-15 {
+  margin-bottom: 15px;
+}
+.vertical_mid {
+  height: 100%;
+  display: table-cell;
+  vertical-align: middle;
+}
+.dashboard_content {
+  height: calc(100vh - 80px);
+  display: table;
+}
+.set-box:hover > img {
+  filter: invert(0.6) sepia(1) saturate(5) hue-rotate(185deg);
+}
+.set-box:hover > p {
+  color: #2f66c3;
+}
+@media (max-width: 540px) {
+  .vertical_mid {
+    height: 100%;
+    display: block;
+    vertical-align: middle;
+    margin: 25px;
+  }
+  .set-outer {
+    max-width: inherit;
+    width: 300px;
+  }
+  .setting-inner.mb-15 {
+    margin-bottom: inherit;
+    display: block !important;
+  }
+  .set-box-center {
+    margin: 0;
+  }
+  .flex.setting-inner,
+  .lang-inner {
+    display: block;
+  }
+  .setting-inner a {
+    display: block;
+  }
+  .set-box {
+    display: flex;
+    width: 100%;
+    margin-bottom: 10px;
+  }
+  .set-box img {
+    height: 40px;
+    margin: 15px;
+  }
+  .set-box .set-name {
+    flex: 1;
+    line-height: 70px;
+    text-align: left;
+    margin-bottom: 0;
+    padding-left: 15px;
+  }
+  .set-box .set-name:before {
+    width: 2px;
+    height: 20px;
+    right: inherit;
+    top: 24px;
+    left: 0;
+  }
+}

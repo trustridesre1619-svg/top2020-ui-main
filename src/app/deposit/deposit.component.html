@@ -1,0 +1,268 @@
+<div id="wrapper">
+  <app-header></app-header>
+  <!-- <app-sidebar></app-sidebar> -->
+  <div class="content-page m-0">
+    <div class="content">
+      <div class="container">
+        <div class="row mt-0" *ngIf="user.payment_type == 1">
+          <div class="col-lg-6 mx-auto">
+            <div class="inplay-ui">
+              <div id="qrHead" class="d-flex justify-content-center align-items-center pb-2 pt-3 mt-5 mb-4">
+                <a class="themethreetxt">
+                  <img src="./assets/image/arrow_left.png" />
+                </a>
+                <h5 id="hTitle" class="themethreetxt">Deposit Cash</h5>
+              </div>
+
+              <div class="rounded">
+                <div class="d-flex align-items-center p-2 overflow-x">
+                  <ng-container *ngFor="let d of payment">
+                    <div *ngIf="d.isActive" class="">
+                      <div class="me-2" [ngClass]="{ 'active-gateway1': d == selectedGateway }">
+                        <div class="bg-lightt" [ngClass]="{ 'active-gateway shadow': d == selectedGateway }">
+                          <img src="assets/img/{{ d.image }}" class="w-70px" alt="" (click)="onChange(d)" />
+                        </div>
+                      </div>
+                    </div>
+                  </ng-container>
+                </div>
+              </div>
+
+              <div class="row mx-0">
+                <div class="col-12 card border-0 rounded-3 p-3 shadow-sm">
+                  <ng-container *ngIf="selectedGateway">
+                    <div class="btn-group mb-2">
+                      <a (click)="selectedAccount = d" class="btn btn-light" [ngClass]="{ active: selectedAccount == d }" *ngFor="let d of selectedGateway.data; let i = index">
+                        Payment {{ i + 1 }}
+                      </a>
+                    </div>
+                    <div *ngIf="selectedAccount">
+                      <div class="bg-dark11 texcenter p-2 text-white mb-2">
+                        <h5 class="m-0 text-center">
+                          DEPOSIT ACCOUNT DETAILS
+                          <a [href]="selectedAccount.payu_url" target="_blank" class="btn btn-sm btn-secondary ms-4" *ngIf="selectedAccount.payu_status == 1">Click To Pay</a>
+                        </h5>
+                      </div>
+                      <p class="fs-13 mb-2 text-white" *ngIf="selectedAccount.payment == 4">
+                        Please check bank account details before make a payment, Bank accounts are frequently change so if you make payment in old account we are not responsible.
+                      </p>
+
+                      <div class="row mx-0 mb-4">
+                        <div class="col-12 mx-auto card11 p-2 shadow-sm rounded">
+                          <div class="row mx-0 mb-2">
+                            <div class="col-12 col-md-6 mb-2" *ngIf="selectedAccount.acc_num">
+                              <label for="accountNo">Account No.</label>
+                              <div class="input-group">
+                                <input id="accountNo" type="text" value="{{ selectedAccount.acc_num }}" disabled class="form-control" />
+                                <button class="btn btn-outline-secondary" type="button" (click)="copy(selectedAccount.acc_num)">
+                                  <img src="./assets/image/copy.png" />
+                                </button>
+                              </div>
+                            </div>
+
+                            <div class="col-12 col-md-6 mb-2" *ngIf="selectedAccount.ifsc_code">
+                              <label for="ifsc">IFSC Code </label>
+                              <div class="input-group">
+                                <input id="ifsc" type="text" value="{{ selectedAccount.ifsc_code }}" disabled class="form-control" />
+                                <button class="btn btn-outline-secondary" type="button" (click)="copy(selectedAccount.ifsc_code)">
+                                  <img src="./assets/image/copy.png" />
+                                </button>
+                              </div>
+                            </div>
+
+                            <div class="col-12 col-md-6 mb-2" *ngIf="selectedAccount.upi">
+                              <label for="">Phone No./UPI</label>
+                              <div class="input-group">
+                                <input type="text" value="{{ selectedAccount.upi }}" disabled class="form-control" />
+                                <button class="btn btn-outline-secondary" type="button" (click)="copy(selectedAccount.upi)">
+                                  <img src="./assets/image/copy.png" />
+                                </button>
+                              </div>
+                            </div>
+
+                            <div class="col-12 col-md-6 mb-2" *ngIf="selectedAccount.acc_name">
+                              <label for="accountName">Account{{ selectedAccount.payment == 9 ? ' Holder' : '' }} Name</label>
+                              <div class="input-group">
+                                <input id="accountName" type="text" value="{{ selectedAccount.acc_name }}" disabled class="form-control" />
+                                <button class="btn btn-outline-secondary" type="button" (click)="copy(selectedAccount.acc_name)">
+                                  <img src="./assets/image/copy.png" />
+                                </button>
+                              </div>
+                            </div>
+
+                            <div class="col-12 col-md-6 mb-2" *ngIf="selectedAccount.bank_name">
+                              <label for="bankName">Bank Name.</label>
+                              <div class="input-group">
+                                <input id="bankName" value="{{ selectedAccount.bank_name }}" disabled class="form-control" />
+                                <button class="btn btn-outline-secondary" type="button" (click)="copy(selectedAccount.bank_name)">
+                                  <img src="./assets/image/copy.png" />
+                                </button>
+                              </div>
+                            </div>
+
+                            <div class="col-12 col-md-6 mb-2" *ngIf="selectedAccount.branch_name">
+                              <label for=""> Branch Name.</label>
+                              <div class="input-group">
+                                <input type="text" value="{{ selectedAccount.branch_name }}" disabled class="form-control" />
+                                <button class="btn btn-outline-secondary" type="button" (click)="clipboard.copy(selectedAccount.branch_name)">
+                                  <img src="./assets/image/copy.png" />
+                                </button>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="row mx-0">
+                            <div class="col-12 text-center mb-2" *ngIf="selectedAccount.upi">
+                              <qr-code [value]="'upi://pay?pa=' + selectedAccount.upi" margin="2" size="200" errorCorrectionLevel="M"></qr-code>
+                            </div>
+                            <div class="text-center mb-2" *ngIf="selectedAccount.upi">
+                              <button class="w-50 btn btn-success" (click)="downloadQRCode()">Download QR Code</button>
+                            </div>
+                            <div class="col-12">
+                              <p class="fs-13 bg-gray-dark text-color p-3 align-justify rounded border-light">
+                                Too Add Amount In Your {{ api?.domain?.name }} Account Send Money To The Displayed Account Number & Enter The Details Below After That Click Proceed
+                                To Payment And Sit Back Automatically It Will Credited In Your Wallet. Remember Always To Send Only To The Displayed Account Number Only.
+                              </p>
+                            </div>
+                          </div>
+
+                          <form (ngSubmit)="onSubmit()" enctype="multipart/form-data">
+                            <div class="row mx-0">
+                              <div class="col-12 col-md-12 mb-2">
+                                <label for="" class="pe-3">Upload Screen Shot</label>
+                                <input
+                                  type="file"
+                                  [disabled]="!screenShots"
+                                  [(ngModel)]="screenShotsFile"
+                                  (change)="onFileSelected($event)"
+                                  name="screenShotsFile"
+                                  class="form-control-sm form-control-file" />
+                              </div>
+                              <div class="col-md-6 mb-2">
+                                <label for="">Select Account.</label>
+                                <select name="acc_type" [(ngModel)]="acc_type" class="form-control">
+                                  <option value="">Select Account</option>
+                                  <option [value]="a.id" *ngFor="let a of selectedGateway.data">{{ a.acc_name }}</option>
+                                </select>
+                              </div>
+                              <div class="col-md-6 mb-2">
+                                <label for="">Amount.</label>
+                                <input
+                                  type="text"
+                                  (input)="checkPass()"
+                                  name="amount"
+                                  [(ngModel)]="amount"
+                                  class="form-control"
+                                  placeholder="Amount."
+                                  [min]="settings.min_deposit"
+                                  [min]="settings.max_deposit" />
+                              </div>
+                              <!-- <div class="col-md-4 mb-2">
+                                <label for="">Description.</label>
+                                <textarea type="text" (input)="checkPass()" name="desc" [(ngModel)]="desc" class="form-control" placeholder="Description."></textarea>
+                                </div>  -->
+                            </div>
+                            <p class="fs-13 text-color fw-600 px-3 mt-2" *ngIf="settings.min_deposit > 0 && settings.max_deposit > 0; else anyone">
+                              MIN:{{ settings.min_deposit }} MAX:{{ settings.max_deposit }}
+                            </p>
+                            <ng-template #anyone>
+                              <p class="fs-13 text-color fw-600 px-3 mt-2" *ngIf="settings.min_deposit > 0">MIN:{{ settings.min_deposit }}</p>
+                              <p class="fs-13 text-color fw-600 px-3 mt-2" *ngIf="settings.max_deposit > 0">MAX:{{ settings.max_deposit }}</p>
+                            </ng-template>
+                            <p *ngIf="showError" class="text-danger text-center m-0">
+                              {{ errorMsg }}
+                            </p>
+
+                            <div class="px-3 text-center">
+                              <button class="btn btn-success btn-block border-0 text-white">Process To Payment</button>
+                              <p class="mt-3 text-center small text-light">
+                                After 15 minutes check your request status,
+                                <a routerLink="/request">Click here.</a>
+                              </p>
+                            </div>
+                          </form>
+                        </div>
+                      </div>
+                    </div>
+                  </ng-container>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Payment code start from here -->
+        <div class="row mt-0" *ngIf="user.payment_type == 0">
+          <div class="col-lg-6 mx-auto">
+            <div class="inplay-ui">
+              <div id="qrHead" class="d-flex justify-content-center align-items-center pb-2 pt-3 mt-5 mb-4">
+                <a class="themethreetxt">
+                  <img src="./assets/image/arrow_left.png" />
+                </a>
+                <h5 id="hTitle" class="themethreetxt">Deposit Cash</h5>
+              </div>
+
+              <div class="row mx-0">
+                <div class="col-12 card border-0 rounded-3 p-3 shadow-sm">
+                  <ng-container *ngIf="selectedGateway">
+                    <div *ngIf="selectedAccount">
+                      <div class="bg-dark11 texcenter p-2 text-white mb-2">
+                        <h5 class="m-0 text-center">
+                          DEPOSIT ACCOUNT DETAILS
+                          <a [href]="selectedAccount.payu_url" target="_blank" class="btn btn-sm btn-secondary ms-4" *ngIf="selectedAccount.payu_status == 1">Click To Pay</a>
+                        </h5>
+                      </div>
+                      <p class="fs-13 mb-2 text-white" *ngIf="selectedAccount.payment == 4">
+                        Please check bank account details before make a payment, Bank accounts are frequently change so if you make payment in old account we are not responsible.
+                      </p>
+                      <div class="row mx-0 mb-4">
+                        <div class="col-12 mx-auto card11 p-2 shadow-sm rounded">
+                          <form (ngSubmit)="onPaymentSubmit()" enctype="multipart/form-data">
+                            <div class="row mx-0">
+                              <div class="col-md-6 mb-2">
+                                <label for="">Amount.</label>
+                                <input
+                                  type="number"
+                                  (input)="checkPaymentAmount()"
+                                  name="amount"
+                                  [(ngModel)]="amount"
+                                  class="form-control"
+                                  placeholder="Amount."
+                                  [min]="settings.min_deposit"
+                                  [min]="settings.max_deposit" />
+                              </div>
+                            </div>
+                            <p class="fs-13 text-color fw-600 px-3 mt-2" *ngIf="settings.min_deposit > 0 && settings.max_deposit > 0; else anyone">
+                              MIN:{{ settings.min_deposit }} MAX:{{ settings.max_deposit }}
+                            </p>
+                            <ng-template #anyone>
+                              <p class="fs-13 text-color fw-600 px-3 mt-2" *ngIf="settings.min_deposit > 0">MIN:{{ settings.min_deposit }}</p>
+                              <p class="fs-13 text-color fw-600 px-3 mt-2" *ngIf="settings.max_deposit > 0">MAX:{{ settings.max_deposit }}</p>
+                            </ng-template>
+                            <p *ngIf="showError" class="text-danger text-center m-0">
+                              {{ errorMsg }}
+                            </p>
+
+                            <div class="px-3 text-center">
+                              <button class="btn btn-success btn-block border-0 text-white">Process To Payment</button>
+                              <p class="mt-3 text-center small text-light">
+                                After 15 minutes check your request status,
+                                <a routerLink="/request">Click here.</a>
+                              </p>
+                            </div>
+                          </form>
+                        </div>
+                      </div>
+                    </div>
+                  </ng-container>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Payment code End here -->
+      </div>
+    </div>
+  </div>
+  <!-- <app-footer></app-footer> -->
+</div>

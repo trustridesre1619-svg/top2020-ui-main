@@ -1,0 +1,203 @@
+<div id="wrapper">
+  <ng-container *ngFor="let p of payment">
+    <div *ngFor=""></div>
+  </ng-container>
+  <app-header></app-header>
+  <div class="content-page m-0">
+    <div class="content">
+      <div class="container">
+        <div class="account-ui">
+          <!-- <div class="card-headings d-flex">
+            <h2 class="m-0">Request Details</h2>
+            <div class="ms-auto ms-auto align-self-end">
+              <button class="filter-btn btn" (click)="filterModel()"><img src="assets/img/login/icon-filter.png" />
+                Filter</button>
+            </div>
+          </div> -->
+          <div class="my-2 w-100" id="filterModel">
+            <form [formGroup]="filterForm" (ngSubmit)="getRequest(1)" class="row g-2">
+              <div class="col-6 col-md-2 mb-2">
+                <input type="date" class="form-control" formControlName="from_date" id="from_date" />
+              </div>
+              <div class="col-6 col-md-2 mb-2">
+                <input type="date" class="form-control" formControlName="to_date" id="to_date" />
+              </div>
+
+              <div class="col-6 col-md-2 mb-2">
+                <select class="form-control form-select" [(ngModel)]="dateFilter"
+                  [ngModelOptions]="{ standalone: true }" (ngModelChange)="setDate()">
+                  <option value="today">Today</option>
+                  <option value="yesterday">Yesterday</option>
+                  <option value="7_day">last 7 days</option>
+                  <option value="30_day">last 30 days</option>
+                </select>
+              </div>
+              <div class="col-6 col-md-2 mb-2">
+                <button class="btn-get waves-effect waves-light">Submit</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- <ul class="nav nav-tabs nav-bordered nav-justified mb-3">
+              <li class="nav-item"><a class="nav-link active"> IN-PLAY </a></li>
+              <li class="nav-item"><a class="nav-link">
+                      today </a></li>
+              <li class="nav-item"><a class="nav-link">
+                      tomorrow </a></li>
+          </ul> -->
+          <div class="table-responsive">
+            <table class="table table-bordered table-striped">
+              <thead>
+                <tr>
+                  <th scope="col">Date</th>
+                  <th scope="col">Description</th>
+                  <th scope="col">Request Method</th>
+                  <th scope="col">Amount</th>
+                  <th scope="col">Request Type</th>
+                  <th scope="col">Utr No</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Remark</th>
+                  <th scope="col">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr
+                  *ngFor="let item of req_data | paginate : { itemsPerPage: 10, currentPage: req_data_meta.current_page, totalItems: req_data_meta.total }; let i = index">
+                  <td>{{ item.req_date | date : 'medium' }}</td>
+                  <td>{{ item.desc }}</td>
+                  <td *ngIf="item.req_method == 0">Normal</td>
+                  <td *ngIf="item.req_method == 1">Fast</td>
+                  <td>{{ amountCal(item) }}</td>
+
+                  <td *ngIf="item.type == 1">Deposit</td>
+                  <td *ngIf="item.type == 2">Withdraw</td>
+
+                  <td>{{ item.utr }}</td>
+                  <td>{{ item.status }}</td>
+                  <td>{{ item.remark || '-' }}</td>
+                  <td>
+                    <button class="btn btn-outline-danger btn-sm me-1" (click)="view(item)"><i
+                        class="fa fa-eye"></i></button>
+                    <button class="btn btn-outline-danger btn-sm me-1" *ngIf="item.screen_shots" (click)="img(item)">
+                      <i class="fa fa-file"></i>
+                    </button>
+                    <!-- <button class="btn btn-danger me-1" (click)="changeStatus(item)"><i class="fa fa-edit"></i></button> -->
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="row mx-0">
+              <div class="d-flex justify-content-center">
+                <pagination-controls previousLabel="Prev" nextLabel="Next" (pageChange)="onTableDataChange($event)">
+                </pagination-controls>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- <app-footer></app-footer> -->
+</div>
+
+<div class="modal fade" id="viewModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle"
+  aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header" *ngIf="view_req">
+        <div>
+          <span class="fw-bold">{{ view_req.desc }}</span><br />
+          <div class="text-muted small">{{ view_req.req_date }}</div>
+        </div>
+        <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="row" *ngIf="view_req">
+          <div class="col-4" *ngIf="view_req.bank_details.acc_num">
+            <label class="fw-bold"> Account Number:-</label>
+            <p>{{ view_req.bank_details.acc_num }}</p>
+          </div>
+          <div class="col-4" *ngIf="view_req.bank_details.upi">
+            <label class="fw-bold"> UPI ID/ MOBILE No:-</label>
+            <p>{{ view_req.bank_details.upi }}</p>
+          </div>
+          <div class="col-4" *ngIf="view_req.bank_details.ifsc_code">
+            <label class="fw-bold"> IFSC Code:-</label>
+            <p>{{ view_req.bank_details.ifsc_code }}</p>
+          </div>
+          <div class="col-4" *ngIf="view_req.bank_details.acc_name">
+            <label class="fw-bold"> Account Name:-</label>
+            <p>{{ view_req.bank_details.acc_name }}</p>
+          </div>
+          <div class="col-4" *ngIf="view_req.bank_details.bank_name">
+            <label class="fw-bold"> Bank Name:-</label>
+            <p>{{ view_req.bank_details.bank_name }}</p>
+          </div>
+          <div class="col-4" *ngIf="view_req.bank_details.branch_name">
+            <label class="fw-bold"> Branch Name:-</label>
+            <p>{{ view_req.bank_details.branch_name }}</p>
+          </div>
+          <div class="col-4">
+            <label class="fw-bold">Amount:-</label>
+            <p>{{ view_req.req_amount }}</p>
+          </div>
+          <div class="col-4">
+            <label class="fw-bold"> Status:-</label>
+            <p>{{ view_req.status }}</p>
+          </div>
+          <div class="col-4">
+            <label class="fw-bold"> UTR No.:-</label>
+            <p *ngIf="view_req.utr">{{ view_req.utr }}</p>
+            <p *ngIf="!view_req.utr">N/A</p>
+          </div>
+          <div class="col-4" *ngIf="view_req.sender_name">
+            <label class="fw-bold"> Sender Name:-</label>
+            <p>{{ view_req.sender_name }}</p>
+          </div>
+          <div class="col-4" *ngIf="view_req.bank_details.acc_name && view_req.type == 1">
+            <label class="fw-bold"> Select Account:-</label>
+            <p>{{ view_req.bank_details.acc_name }}</p>
+          </div>
+
+          <div class="col-4" *ngIf="view_req.receiver_name">
+            <label class="fw-bold"> Receiver Name:-</label>
+            <p>{{ view_req.receiver_name }}</p>
+          </div>
+
+          <div class="col-4" *ngIf="view_req.approved_amount">
+            <label class="fw-bold"> Approved Amount:-</label>
+            <p>{{ view_req.approved_amount }}</p>
+          </div>
+        </div>
+      </div>
+      <!-- <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+              <button type="button" class="btn btn-primary">Save changes</button>
+          </div> -->
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="viewImg" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle"
+  aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">View Image</h5>
+        <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="row" *ngIf="view_img">
+          <img class="img-fluid" src="{{ view_img }}" alt="" />
+        </div>
+      </div>
+      <!-- <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+              <button type="button" class="btn btn-primary">Save changes</button>
+          </div> -->
+    </div>
+  </div>
+</div>

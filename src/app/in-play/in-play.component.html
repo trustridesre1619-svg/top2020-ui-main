@@ -1,0 +1,95 @@
+<div id="wrapper">
+  <app-header></app-header>
+  <!-- <app-sidebar></app-sidebar> -->
+  <div class="content-page m-0">
+    <div class="content">
+      <div class="container">
+
+
+
+
+        <div class="dashboard-tabs pb-5">
+
+          <div class="dash-ul py-2">
+            <ul id="nav-tabs" role="tablist" class="nav nav-pills text-nowrap justify-content-center border-0">
+              <li class="nav-item item_main" *ngFor="let sport of sportList">
+                <a class="nav-item nav-link" id="nav-{{ sport.name }}-tab" [queryParams]="{ sport_id: sport.id }"
+                  routerLink="/in-play" routerLinkActive="route-active"
+                  [ngClass]="activeSport == sport.id ? 'sportActive' : ''">
+                  <img class="dash-icon" src="assets/image/{{ sport.name | lowercase }}.png" />
+                  <span class="dash-title">{{ sport.name }}</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+          <div id="tabs-collapse" class="tab-content my-tab-sticky animated delay-1s fadeInUp">
+            <div id="nav-All" class="tab-pane fade active show">
+              <div class="row mx-0">
+                <div class="col-md-12 all-dash-tabs px-0"></div>
+              </div>
+            </div>
+            <!--- match List area-->
+
+            <div aria-labelledby="nav-CRICKET-tab" id="nav-CRICKET" role="tabpanel" class="tab-pane fade active show">
+
+              <div class="mb-2 mt-1">
+
+                <div class="match-index-row">
+                  <ng-container *ngFor="let s of sportList | filterBy : ['id'] : activeSport">
+
+                    <ng-container
+                      *ngFor="let match of matchList | filterByImpure : ['sportid'] : activeSport || s.id | orderBy : ['-SportId']; trackBy: trackByMarket">
+
+                      <a routerLink="/event/{{ match.matchid }}/{{ match.marketid ? match.marketid : match.matchid }}/{{ match.sportid }}"
+                        title="{{ match.matchName }}" class="text-decoration-none"
+                        *ngIf="match.inPlay && match.status !== 'CLOSED'">
+                        <div class="row" style="padding-top:15px;">
+                          <div class="col-xs-12 top-time-dtl in-play-right-box-color d-md-none">
+                            {{ match.MstDate | date : 'mediumDate' : 'IST'}}&nbsp;&nbsp;{{ match.MstDate | date :
+                            'shortTime' : 'IST'}}
+                          </div>
+                          <div class="col-md-10 col-lg-10 col-sm-9 col-xs-12 in-play-row-left p-0">
+                            <div class="col-lg-12 match-detail-container" style="padding: 15px">
+                              <div class="match-title">
+                                <p class="team-name-font-color">{{ match.matchName }}</p>
+                                <div class="match-info">
+                                  <p class="match-summary-text"></p>
+                                  <p class="mb-0" style="color:#fe9104;">Match Bets - 0</p>
+                                  <p class="mb-0" style="color:#fe9104;">Session Bets - 0</p>
+                                </div>
+                                <span class="inplay_txt blinking-inplay" *ngIf="match?.inPlay"
+                                  style="float:right;font-weight:bold;color:red">In-Play</span>
+                              </div>
+                            </div>
+                          </div>
+                          <div
+                            class="col-md-2 col-lg-2 d-none d-md-block in-play-row-right in-play-right-box-color align-content-center">
+                            <div class="match-time-dtl">
+                              <p class="match-time-dtl-date">
+                                {{ match.MstDate | date : 'mediumDate' : 'IST'}}
+                              </p>
+                              <!-- <p class="match-time-dtl-mounth">November</p> -->
+                              <p class="match-time-dtl-mounth">
+                                {{ match.MstDate | date : 'shortTime' : 'IST'}}
+                              </p>
+                              <p></p>
+                            </div>
+                          </div>
+                        </div>
+                      </a>
+
+                    </ng-container>
+                  </ng-container>
+                </div>
+              </div>
+            </div>
+            <!--- match List area-->
+          </div>
+        </div>
+
+
+
+      </div>
+    </div>
+  </div>
+</div>

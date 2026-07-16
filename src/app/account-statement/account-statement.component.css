@@ -1,0 +1,64 @@
+.account-ui table th,
+table thead th {
+  background-color: var(--body-color-primary) !important;
+  color: #fff !important;
+  border: 5px solid #fff !important;
+  padding: 15px !important;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.account-ui table td,
+table tbody td {
+  background-color: #6e8fc9 !important;
+  color: #fff !important;
+}
+
+.pagination {
+  max-width: 100%;
+  overflow: auto;
+}
+
+.pagination {
+  display: -ms-flexbox;
+  display: flex;
+  padding-left: 0;
+  list-style: none;
+  border-radius: 0.25rem;
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pagination li {
+  padding: 10px 15px;
+  border: 1px solid #ccc;
+  margin: 0 1px;
+  border-radius: 0px;
+}
+
+li {
+  display: list-item;
+  text-align: -webkit-match-parent;
+}
+
+.pagination a {
+  letter-spacing: 0.5px;
+  font-size: 14px;
+  color: #030303;
+  text-decoration: none;
+  background-color: transparent;
+}
+.backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1040;
+  width: 100vw;
+  height: 100vh;
+  background-color: #000000b5;
+  display: none;
+}

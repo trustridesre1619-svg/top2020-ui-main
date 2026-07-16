@@ -1,0 +1,97 @@
+<div id="wrapper">
+  <app-header></app-header>
+  <!-- <app-sidebar></app-sidebar> -->
+  <div class="content-page m-0">
+    <div class="content">
+      <div class="container">
+        <div class="account-ui">
+          <div id="filter" *ngIf="this.showBetHistory">
+            <div class="row g-2 row-cols-lg-5 align-items-center justify-content-center">
+              <div class="col-md-2 col-6 mb-sm-1">
+                <input type="date" class="form-control" [(ngModel)]="batSearch.from_date" />
+              </div>
+              <div class="col-md-2 col-6 mb-sm-1">
+                <input type="date" class="form-control" [(ngModel)]="batSearch.to_date" />
+              </div>
+
+              <div class="col-md-2 col-6 mb-sm-1">
+                <select name="type" class="form-control" [(ngModel)]="batSearch.type">
+                  <option value="1">Bet History</option>
+                  <!-- <option value="0">Deleted Bet History</option> -->
+                </select>
+              </div>
+              <div class="col-md-2 col-6 mb-sm-1">
+                <select name="status" class="form-control" title="Bet Status" [(ngModel)]="batSearch.status">
+                  <option value="M">MATCHED</option>
+                  <option value="P">PAST</option>
+                </select>
+              </div>
+
+              <div class="col-md-2 col-6 mb-sm-1">
+                <button class="btn-get waves-effect waves-light" (click)="getBats()">Search</button>
+              </div>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-bordered table-striped">
+              <thead>
+                <tr>
+                  <!-- <th class="text-center">id</th> -->
+                  <th class="text-center text-capitalize">description</th>
+                  <th class="text-center text-capitalize">side</th>
+                  <th class="text-center text-capitalize">price</th>
+                  <th class="text-center text-capitalize">stake</th>
+                  <th class="text-center text-capitalize">date</th>
+                  <!-- <th class="text-center text-capitalize">P/L</th> -->
+                  <!-- <th class="text-center">status</th> -->
+                </tr>
+              </thead>
+              <tbody *ngIf="bats != undefined || bats.length != 0">
+                <ng-container *ngFor="let bat of bats | paginate : pagination">
+                  <tr class="back" [ngClass]="{ back: bat.Type == 'Back', lay: bat.Type == 'Lay' }">
+                    <!-- <td class="text-center">{{ bat.mstcode }}</td> -->
+                    <!-- <td class="text-center" *ngIf="bat.marketName">
+                      {{ bat.marketName }}
+                    </td>
+                    <td class="text-center" *ngIf="!bat.marketName">
+                      {{ bat.Description }}
+                    </td> -->
+                    <td class="text-center">
+                      {{ bat.Description }}
+                    </td>
+                    <td class="text-center">
+                      <!-- {{ bat.Type }} -->
+                      @if(bat.Type == 'Back'){ LAGAI }@else { KHAI }
+                    </td>
+                    <!---->
+                    <!---->
+                    <td class="text-center">{{ bat.Odds }}</td>
+                    <!---->
+                    <td class="text-center">{{ bat.Stack }}</td>
+                    <td class="text-center" *ngIf="bat.MatchedDate">
+                      {{ bat.MatchedDate | date : 'EEE, dd MMM yy ' : 'IST' }}
+                    </td>
+                    <td class="text-center" *ngIf="!bat.MatchedDate">{{ bat.MstDate | date : 'EEE, dd MMM yy ' : 'IST' }} {{ bat.MstDate | date : 'shortTime' : 'IST' }}</td>
+                    <!-- <td class="text-center" [ngClass]="bat.P_L > -1 ? 'text-success' : 'text-danger'">{{ bat.P_L }}</td> -->
+                    <!-- <td class="text-center" [ngClass]="bat.P_L>-1?'text-success':'text-danger'">
+                                                            {{bat.P_L>-1?'WIN':'LOSS'}}
+                                                        </td> -->
+                  </tr>
+                </ng-container>
+              </tbody>
+              <tbody>
+                <!---->
+              </tbody>
+            </table>
+            <br />
+            <div>
+              <div class="text-center">
+                <pagination-controls (pageChange)="getTypeData($event)" [autoHide]="true"> </pagination-controls>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,103 @@
+.card {
+  overflow: hidden;
+  background: var(--header-color);
+  border: none;
+}
+button.btn.btn-stake {
+  background: var(--background-color);
+  color: #4bd241;
+  position: relative;
+}
+
+.form-control {
+  font-size: 13px;
+  font-weight: 500;
+  color: #4bd241;
+  height: calc(2.5em + 0.75rem + 2px) !important;
+  background-color: var(--background-color);
+  border: 1px solid var(--background-color);
+}
+.btn-addstake {
+  border-color: #4bd241;
+  background: #4bd241;
+}
+
+.card_container {
+  width: 100%;
+  background-color: #fff;
+  border-radius: 0;
+  padding: 0 3rem;
+  color: #000 !important;
+  text-align: left;
+}
+.setting_input_box {
+  border-top: none;
+  margin-top: 0;
+  padding-top: 0;
+}
+label {
+  display: inline-block;
+  max-width: 100%;
+  margin-bottom: 5px;
+  font-weight: 700;
+}
+.setting_button_box {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  grid-gap: 25px;
+}
+.form-control {
+  display: block;
+  width: 100%;
+  height: 34px;
+  padding: 6px 12px;
+  font-size: 14px;
+  line-height: 1.42857143;
+  color: #555;
+  background-color: #fff;
+  background-image: none;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  -webkit-box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.075);
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.075);
+  -webkit-transition: border-color ease-in-out 0.15s, -webkit-box-shadow ease-in-out 0.15s;
+  -o-transition: border-color ease-in-out 0.15s, box-shadow ease-in-out 0.15s;
+  transition: border-color ease-in-out 0.15s, box-shadow ease-in-out 0.15s;
+}
+.input-group {
+  position: relative;
+  display: table;
+  border-collapse: separate;
+}
+.input-group .form-control {
+  position: relative;
+  z-index: 2;
+  float: left;
+  width: 100%;
+  margin-bottom: 0;
+  display: table-cell;
+}
+.action_btn {
+  margin: 20px 15px 0 6px;
+}
+.btn {
+  padding: 6px 12px;
+  margin-bottom: 0;
+  font-size: 14px;
+  font-weight: 400;
+}
+.btn-primary {
+  color: #fff;
+  background-color: #337ab7;
+  border-color: #2e6da4;
+}
+.btn-danger {
+  color: #fff;
+  background-color: #d9534f;
+  border-color: #d43f3a;
+}
+.btn-danger:hover {
+  color: #fff;
+  background-color: #c9302c;
+  border-color: #ac2925;
+}

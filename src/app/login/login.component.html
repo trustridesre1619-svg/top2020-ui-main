@@ -1,0 +1,149 @@
+<div id="wrapper" class="bg-white h-100">
+  <div class="container-fluid containerLogin">
+    <div class="w-100 pt-3">
+      <div class="login_logo mb-2 pb-1">
+        <img width="120" src="../../assets/image/top2020.webp" alt="logo" />
+      </div>
+      <div class="screen mx-auto">
+        <div class="screen_content">
+          <div class="login_logo">
+            <h4>LOGIN</h4>
+          </div>
+
+          <form class="login-detail login_form" [formGroup]="loginForm" (ngSubmit)="loginUser()">
+            <div class="form-group">
+              <div class="input-formGroup d-flex">
+                <input id="username" type="text" name="username" formControlName="username" placeholder="Enter Username" class="form-control" required />
+                <div class="preAdd_iconBox">
+                  <span>
+                    <svg
+                      stroke="currentColor"
+                      fill="currentColor"
+                      stroke-width="0"
+                      viewBox="0 0 512 512"
+                      class="loginIcon_design"
+                      height="1em"
+                      width="1em"
+                      xmlns="http://www.w3.org/2000/svg">
+                      <path
+                        d="M256 288c79.5 0 144-64.5 144-144S335.5 0 256 0 112 64.5 112 144s64.5 144 144 144zm128 32h-55.1c-22.2 10.2-46.9 16-72.9 16s-50.6-5.8-72.9-16H128C57.3 320 0 377.3 0 448v16c0 26.5 21.5 48 48 48h416c26.5 0 48-21.5 48-48v-16c0-70.7-57.3-128-128-128z"></path>
+                    </svg>
+                  </span>
+                </div>
+              </div>
+              <div *ngIf="loginSubmitted && f['username'].errors" class="fs-12 text-danger">
+                <div *ngIf="f['username'].errors?.['required']">This field is required</div>
+              </div>
+            </div>
+            <div style="margin-top: 10px"></div>
+            <div class="form-group position-relative">
+              <div class="input-formGroup d-flex">
+                <input formControlName="password" name="password" required placeholder="Enter Password" class="form-control" [type]="changeType ? 'password' : 'text'" />
+                <div class="preAdd_iconBox">
+                  <span>
+                    <svg
+                      stroke="currentColor"
+                      fill="currentColor"
+                      stroke-width="0"
+                      viewBox="0 0 512 512"
+                      class="loginIcon_design"
+                      height="1em"
+                      width="1em"
+                      xmlns="http://www.w3.org/2000/svg">
+                      <path
+                        d="M512 176.001C512 273.203 433.202 352 336 352c-11.22 0-22.19-1.062-32.827-3.069l-24.012 27.014A23.999 23.999 0 0 1 261.223 384H224v40c0 13.255-10.745 24-24 24h-40v40c0 13.255-10.745 24-24 24H24c-13.255 0-24-10.745-24-24v-78.059c0-6.365 2.529-12.47 7.029-16.971l161.802-161.802C163.108 213.814 160 195.271 160 176 160 78.798 238.797.001 335.999 0 433.488-.001 512 78.511 512 176.001zM336 128c0 26.51 21.49 48 48 48s48-21.49 48-48-21.49-48-48-48-48 21.49-48 48z"></path>
+                    </svg>
+                  </span>
+                </div>
+              </div>
+
+              <div *ngIf="loginSubmitted && f['password'].errors" class="fs-12 text-danger">
+                <div *ngIf="f['password'].errors?.['required']">Password is required</div>
+              </div>
+            </div>
+            <div class="" style="margin-top: 10px">
+              <div class="simple_captcha">
+                <p class="captcls" style="text-align: center">
+                  <span class="G1">{{ captchaNumbers[0] }}</span>
+                  <span class="G1 top1">{{ captchaNumbers[1] }}</span>
+                  <span class="G1">{{ captchaNumbers[2] }}</span>
+                  <span class="G1 top2">{{ captchaNumbers[3] }}</span>
+                </p>
+              </div>
+            </div>
+            <div class="form-group position-relative" style="margin-top: 10px">
+              <div class="input-formGroup">
+                <input name="captcha" formControlName="captcha" placeholder="ENTER CAPTCHA CODE" class="form-control captcha_input" required />
+              </div>
+            </div>
+            <!-- <div class="form-group form-check mb-3">
+            <input type="checkbox" class="form-check-input" id="rememeber" />
+            <label class="form-check-label" for="rememeber">KEEP ME SIGNED IN</label>
+          </div> -->
+
+            <div class="d-flex justify-content-center" style="margin-top: 10px">
+              <button type="submit" class="login_submitBtn justify-content-between btn btn-secondary">
+                <span></span>
+                <span>
+                  Login
+                  <img src="../../assets/image/circle.png" width="18px" class="loader-spin white_fff" *ngIf="isLoading" />
+                </span>
+                <svg
+                  stroke="currentColor"
+                  fill="none"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  height="1em"
+                  width="1em"
+                  xmlns="http://www.w3.org/2000/svg">
+                  <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+                  <polyline points="10 17 15 12 10 7"></polyline>
+                  <line x1="15" y1="12" x2="3" y2="12"></line>
+                </svg>
+              </button>
+            </div>
+            <div class="text-center text-mumber pt-2 pb-4" *ngIf="api.domain?.show_register">
+              <a class="btn loginButton" data-bs-toggle="modal" data-bs-target="#forgetPassword" (click)="submitted = false">
+                <span class="animate-btn">Forget Password ?</span>
+              </a>
+            </div>
+          </form>
+          <div class="login_form">
+            <button type="button" class="login_submitBtn demo_bogin_btn justify-content-between btn btn-secondary">
+              <span></span>Login with demo ID
+              <svg
+                stroke="currentColor"
+                fill="none"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                height="1em"
+                width="1em"
+                xmlns="http://www.w3.org/2000/svg">
+                <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+                <polyline points="10 17 15 12 10 7"></polyline>
+                <line x1="15" y1="12" x2="3" y2="12"></line>
+              </svg>
+            </button>
+          </div>
+          <div class="login_privacy" style="margin-top: 10px">
+            <p class="mt-1">
+              <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 512 512" height="16" width="16" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M144 268.4V358c0 6.9 4.5 14 11.4 14H184v52c0 13.3 10.7 24 24 24s24-10.7 24-24v-52h49v52c0 7.5 3.4 14.2 8.8 18.6 3.9 3.4 9.1 5.4 14.7 5.4h.5c13.3 0 24-10.7 24-24v-52h27.6c7 0 11.4-7.1 11.4-13.9V192H144v76.4zM408 176c-13.3 0-24 10.7-24 24v96c0 13.3 10.7 24 24 24s24-10.7 24-24v-96c0-13.3-10.7-24-24-24zM104 176c-13.3 0-24 10.7-24 24v96c0 13.3 10.7 24 24 24s24-10.7 24-24v-96c0-13.3-10.7-24-24-24z"></path>
+                <g>
+                  <path
+                    d="M311.2 89.1l18.5-21.9c.4-.5-.2-1.6-1.3-2.5-1.1-.8-2.4-1-2.7-.4l-19.2 22.8c-13.6-5.4-30.2-8.8-50.6-8.8-20.5-.1-37.2 3.2-50.8 8.5l-19-22.4c-.4-.5-1.6-.4-2.7.4s-1.7 1.8-1.3 2.5l18.3 21.6c-48.2 20.9-55.4 72.2-56.4 87.2h223.6c-.9-15.1-8-65.7-56.4-87zm-104.4 49.8c-7.4 0-13.5-6-13.5-13.3 0-7.3 6-13.3 13.5-13.3 7.4 0 13.5 6 13.5 13.3 0 7.3-6 13.3-13.5 13.3zm98.4 0c-7.4 0-13.5-6-13.5-13.3 0-7.3 6-13.3 13.5-13.3 7.4 0 13.5 6 13.5 13.3 0 7.3-6.1 13.3-13.5 13.3z"></path>
+                </g>
+              </svg>
+              <span>Download APK</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

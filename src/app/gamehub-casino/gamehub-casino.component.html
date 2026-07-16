@@ -1,0 +1,97 @@
+<div id="wrapper">
+  <app-header></app-header>
+  <app-sidebar></app-sidebar>
+  <div class="content-page">
+    <div class="content mt-5">
+      <!-- banner code -->
+      <owl-carousel-o [options]="customOptions" class="p-0">
+        <ng-container *ngFor="let slide of slides">
+          <ng-template carouselSlide [id]="slide.id">
+            <div class="p-1">
+              <img [src]="slide.img" class="w-100" />
+            </div>
+          </ng-template>
+        </ng-container>
+      </owl-carousel-o>
+
+      <!-- banner  code end -->
+      <!-- <div class="casino-header">
+        <div class="title-wrap">
+          <div class="arrow-left pointer" routerLink="/home" title="home">
+            <i class="fas fa-arrow-left"></i>
+          </div>
+          <div class="MuiBox-root">Live Casino</div>
+        </div>
+      </div>
+      <div class="casino-banner">
+      </div> -->
+      <!-- <div style="height:60.8px;z-index: -1;" (scroll)="onscroll()" [ngClass]="navbarfixed?'nofixed': 'fixed'">
+      </div> -->
+      <div class="card w-100 border-0">
+        <!-- <div class="category-sticky"> -->
+        <div class="category-block mt-4" (scroll)="onscroll()" [ngClass]="navbarfixed ? 'fixed' : 'nofixed'">
+          <div (click)="type = ''" [ngClass]="{ active: type == '' }">All</div>
+          <div id="{{ d.type }}" title="{{ d.type }}" class="pointer" [ngClass]="{ active: type == d.type }"
+            *ngFor="let d of categories" (click)="type = d.type;init()">
+            {{ d.type }}
+          </div>
+        </div>
+        <!-- </div> -->
+
+        <div class="container-fluid mb-3">
+          <div class="casino-list">
+            <div class="game-list">
+              <div class="game-item"
+                *ngFor="let s of data | paginate : { itemsPerPage: itemsPerPage, currentPage: page, totalItems: totalPages }">
+                <a [routerLink]="'game/' + s.id" class="game-img-wrap">
+                  <img [src]="s?.image" [alt]="s.name" class="w-100" />
+                </a>
+                <div class="bot-info">
+                  <div class="game-tit">
+                    <a class="txt">{{ s.name }}</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <br />
+        <div class="text-center">
+          <pagination-controls (pageChange)="init($event)" id="password"></pagination-controls>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- <app-footer></app-footer> -->
+</div>
+<div class="modal fade" id="warningDreamCasino" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false"
+  tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+  <div class="modal-dialog modal-sm modal-dialog-centered">
+    <div class="modal-content">
+      <div id="casino-tos-text" class="modal-body overflow-h text-center">
+        <p></p>
+        <h6><b>Please Note</b></h6>
+        <p></p>
+        <p></p>
+        <!-- <h5 class="text-danger casinoimp">All casino profitLoss will be 1 to 100 Ratio from now.</h5> -->
+        <img src="assets/img/coin.png" class="coin-img" alt="coin" />
+        <p></p>
+        <p></p>
+        100 Points = 1 Casino Point
+        <p></p>
+        <p></p>
+        <button type="button" class="btn btn-primary ms-3 submit" data-bs-dismiss="modal">Okay</button>
+        <button type="button" class="btn btn-danger ms-3" (click)="onSubmit()" routerLink="/home">
+          <strong>Cancel</strong>
+        </button>
+      </div>
+      <!-- <div class="modal-footer">
+        <span>I Agree</span>
+
+        <button type="button" class="btn btn-primary ms-3" data-bs-dismiss="modal">
+          <strong>Confirm</strong>
+        </button>
+      </div> -->
+    </div>
+  </div>
+</div>

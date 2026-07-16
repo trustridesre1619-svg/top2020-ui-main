@@ -1,0 +1,19 @@
+.me-1 {
+  margin-right: 0.25rem !important;
+}
+ul {
+  padding-left: 0px !important;
+}
+.inplay-ui table th {
+  border: none !important;
+  font-weight: 600;
+  vertical-align: middle !important;
+  color: #fff !important;
+  font-size: 12px;
+  border-radius: 0;
+  padding: 8px;
+  background: #4bd241 !important;
+}
+.inplay-ui table td {
+  color: #c3c3c3 !important;
+}

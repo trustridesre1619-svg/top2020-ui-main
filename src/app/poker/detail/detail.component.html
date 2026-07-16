@@ -1,0 +1,16 @@
+<div id="wrapper">
+  <app-header></app-header>
+  <!-- <app-sidebar></app-sidebar> -->
+  <div class="content-page ms-0">
+    <div class="content">
+      <!-- <div class="carousel-sec w-100">
+          <img src="assets/img/login-img/ace-casinobanner.jpg" class="w-100" />
+        </div> -->
+      <ng-container *ngIf="pokerUrl">
+        <iframe [src]="pokerUrl | safeUrl" style="height: 85vh" width="100%" allowfullscreen=""
+          frameborder="0"></iframe>
+      </ng-container>
+    </div>
+  </div>
+  <!-- <app-footer></app-footer> -->
+</div>

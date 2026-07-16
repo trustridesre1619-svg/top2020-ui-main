@@ -1,0 +1,70 @@
+.pagination {
+  max-width: 100%;
+  overflow: auto;
+}
+
+.btn-bggradient {
+  background: transparent linear-gradient(225deg, #000, #3a3a3a 12%, #000 27%, #0e1011) 0 0 no-repeat padding-box;
+  border: 1px solid #fcbf07;
+}
+
+.px-11 {
+  padding-left: 0.04rem;
+  padding-right: 0.04rem;
+}
+
+.card {
+  overflow: hidden;
+}
+
+.pagination {
+  display: -ms-flexbox;
+  display: flex;
+  padding-left: 0;
+  list-style: none;
+  border-radius: 0.25rem;
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pagination li {
+  padding: 10px 15px;
+  border: 1px solid #ccc;
+  margin: 0 1px;
+  border-radius: 0px;
+}
+
+li {
+  display: list-item;
+  text-align: -webkit-match-parent;
+}
+
+.pagination a {
+  letter-spacing: 0.5px;
+  font-size: 14px;
+  color: #030303;
+  text-decoration: none;
+  background-color: transparent;
+}
+
+.cursor-pointer {
+  cursor: pointer;
+}
+
+.backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1040;
+  width: 100vw;
+  height: 100vh;
+  background-color: #000000b5;
+  display: none;
+}
+.overflow-x {
+  overflow-x: scroll;
+}

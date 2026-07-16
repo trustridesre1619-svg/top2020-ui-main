@@ -1,0 +1,21 @@
+<div id="wrapper">
+  <app-header></app-header>
+  <!-- <app-sidebar></app-sidebar> -->
+  <div class="content-page m-0">
+    <div class="content">
+      <!-- <div class="carousel-sec w-100">
+        <img src="assets/img/login-img/ace-casinobanner.jpg" class="w-100" />
+      </div> -->
+      <div class="container-fluid">
+        <div class="row g-2 mt-lg-4 mx-0">
+          <div class="col-6 col-md-3 col-lg-2" *ngFor="let s of gameList">
+            <a (click)="getGame(s.id)" class="rounded-3">
+              <img [src]="s.image" class="w-100 rounded-3" [alt]="s.name" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- <app-footer></app-footer> -->
+</div>

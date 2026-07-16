@@ -1,0 +1,41 @@
+.casino-header {
+  display: flex;
+  padding: 0px;
+  height: 40px;
+  flex: 0 0 40px;
+  -webkit-box-pack: justify;
+  justify-content: space-between;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 16px;
+  -webkit-box-align: center;
+  align-items: center;
+  background: #1a4e61;
+}
+.casino-header .title-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}
+.arrow-left {
+  display: flex;
+  flex-direction: column;
+  width: 60px;
+  justify-content: center;
+  align-items: center;
+}
+
+.casino-banner {
+  min-height: 165px;
+  min-width: 100%;
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  -webkit-box-pack: end;
+  justify-content: flex-end;
+  text-decoration: none;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: 50% center;
+}

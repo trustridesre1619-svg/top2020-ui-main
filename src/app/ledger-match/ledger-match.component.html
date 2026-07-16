@@ -1,0 +1,378 @@
+<div id="wrapper">
+  <app-header></app-header>
+  <div class="content-page m-0 mt-3 mt-md-0">
+    <div class="content">
+
+      <!-- ************************************* -->
+      <div class="container">
+        <div class="account-ui">
+
+          <!-- match toss code -->
+          <div class="w-100 p-0 m-0" *ngIf="matchToss.length">
+            <h3 class="bet-title mb-0">Match Toss Bets </h3>
+            <div class="table-responsive">
+              <table class="table table-bordered table-striped mb-0">
+                <thead>
+                  <tr>
+                    <!-- <th class="text-center">#</th> -->
+                    <th class="text-center">Rate</th>
+                    <th class="text-center">Amt.</th>
+                    <th class="text-center">Mode</th>
+                    <th class="text-center">Team</th>
+                    <th class="text-center">Result</th>
+                    <th class="text-center">P&L</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <ng-container *ngFor="let t of matchToss">
+                    <tr>
+                      <td class="text-center"> {{ t.Odds }}
+                      </td>
+                      <td class="text-center"> {{ t.Stack }}
+                      </td>
+                      <td class="text-center"> {{ t.Type }}
+                      </td>
+                      <td class="text-center"> {{ t.selectionName }}
+                      </td>
+                      <td class="text-center"> {{ t.winner }}
+                      </td>
+                      <td class="text-center"> {{ t.Profit - t.Liability }}
+                      </td>
+                    </tr>
+                  </ng-container>
+                  <!-- <tr role="row" class="b-table-empty-row" *ngIf="matchToss.length === 0">
+                  <td colspan="6" role="cell" class="">
+                    <div role="alert" aria-live="polite">
+                      <div class="text-center my-2">There are no records to show</div>
+                    </div>
+                  </td>
+                </tr> -->
+                </tbody>
+              </table>
+            </div>
+            <div class="bet-amount" [ngClass]="matchtossFinalValue > -1 ? 'text-success' : 'text-danger'">
+              You {{matchtossFinalValue >-1?'Won':'Lost'}} {{matchtossFinalValue}}/- Coins.
+            </div>
+            <br>
+          </div>
+          <!-- match toss code end -->
+
+          <!-- match odds code -->
+          <h3 class="bet-title mb-0">Match Winner Market Bets </h3>
+          <div class="table-responsive">
+            <table class="table table-bordered table-striped mb-0" *ngIf="matchOdds.length">
+              <thead>
+                <tr>
+                  <!-- <th class="text-center">#</th> -->
+                  <th class="text-center">Rate</th>
+                  <th class="text-center">Amt.</th>
+                  <th class="text-center">Mode</th>
+                  <th class="text-center">Team</th>
+                  <th class="text-center">Result</th>
+                  <th class="text-center">P&L</th>
+                </tr>
+              </thead>
+              <tbody>
+                <ng-container *ngFor="let d of matchOdds">
+                  <tr>
+                    <td class="text-center"> {{ d.Odds }}
+                    </td>
+                    <td class="text-center"> {{ d.Stack }}
+                    </td>
+                    <td class="text-center"> {{ d.Type }}
+                    </td>
+                    <td class="text-center"> {{ d.selectionName }}
+                    </td>
+                    <td class="text-center"> {{ d.winner }}
+                    </td>
+                    <td class="text-center"> {{ d.Profit - d.Liability }}
+                    </td>
+                  </tr>
+                </ng-container>
+                <tr role="row" class="b-table-empty-row" *ngIf="matchOdds.length === 0">
+                  <td colspan="6" role="cell" class="">
+                    <div role="alert" aria-live="polite">
+                      <div class="text-center my-2">There are no records to show</div>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="bet-amount" [ngClass]="matchOddsFinalValue > -1 ? 'text-success' : 'text-danger'">
+            You {{matchOddsFinalValue >-1?'Won':'Lost'}} {{matchOddsFinalValue}}/- Coins.
+          </div>
+          <!-- match odds code end-->
+
+          <br>
+
+          <!-- under/over goals code -->
+          <div class="w-100 m-0 p-0" *ngIf="goalBets.length">
+            <h3 class="bet-title mb-0">Over/Under Goals Market Bets </h3>
+            <div class="table-responsive">
+              <table class="table table-bordered table-striped mb-0">
+                <thead>
+                  <tr>
+                    <!-- <th class="text-center">#</th> -->
+                    <th class="text-center">Rate</th>
+                    <th class="text-center">Amt.</th>
+                    <th class="text-center">Mode</th>
+                    <th class="text-center">Team</th>
+                    <th class="text-center">Result</th>
+                    <th class="text-center">P&L</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <ng-container *ngFor="let d of goalBets">
+                    <tr>
+                      <td class="text-center"> {{ d.Odds }}
+                      </td>
+                      <td class="text-center"> {{ d.Stack }}
+                      </td>
+                      <td class="text-center"> {{ d.Type }}
+                      </td>
+                      <td class="text-center"> {{ d.selectionName }}
+                      </td>
+                      <td class="text-center"> {{ d.winner }}
+                      </td>
+                      <td class="text-center"> {{ d.Profit - d.Liability }}
+                      </td>
+                    </tr>
+                  </ng-container>
+                  <tr role="row" class="b-table-empty-row" *ngIf="goalBets.length === 0">
+                    <td colspan="6" role="cell" class="">
+                      <div role="alert" aria-live="polite">
+                        <div class="text-center my-2">There are no records to show</div>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="bet-amount" [ngClass]="goalFinalValue > -1 ? 'text-success' : 'text-danger'">
+              You {{goalFinalValue >-1?'Won':'Lost'}} {{goalFinalValue}}/- Coins.
+            </div>
+            <br>
+          </div>
+          <!-- under/over goals code end-->
+
+
+          <!-- bookmaker code -->
+          <div class="w-100 m-0 p-0" *ngIf="bookmakerodds.length">
+            <h3 class="bet-title mb-0">Bookmaker Market Bets </h3>
+            <div class="table-responsive">
+              <table class="table table-bordered table-striped mb-0">
+                <thead>
+                  <tr>
+                    <!-- <th class="text-center">#</th> -->
+                    <th class="text-center">Rate</th>
+                    <th class="text-center">Amt.</th>
+                    <th class="text-center">Mode</th>
+                    <th class="text-center">Team</th>
+                    <th class="text-center">Result</th>
+                    <th class="text-center">P&L</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <ng-container *ngFor="let d of bookmakerodds">
+                    <tr>
+                      <td class="text-center"> {{ d.Odds }}
+                      </td>
+                      <td class="text-center"> {{ d.Stack }}
+                      </td>
+                      <td class="text-center"> {{ d.Type }}
+                      </td>
+                      <td class="text-center"> {{ d.selectionName }}
+                      </td>
+                      <td class="text-center"> {{ d.winner }}
+                      </td>
+                      <td class="text-center"> {{ d.Profit - d.Liability }}
+                      </td>
+                    </tr>
+                  </ng-container>
+                  <tr role="row" class="b-table-empty-row" *ngIf="bookmakerodds.length === 0">
+                    <td colspan="6" role="cell" class="">
+                      <div role="alert" aria-live="polite">
+                        <div class="text-center my-2">There are no records to show</div>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="bet-amount" [ngClass]="bookmakerOddsFinalValue > -1 ? 'text-success' : 'text-danger'">
+              You {{bookmakerOddsFinalValue >-1?'Won':'Lost'}} {{bookmakerOddsFinalValue}}/- Coins.
+            </div>
+            <br>
+          </div>
+          <!-- bookmaker code end-->
+
+
+          <!--Tied match code -->
+          <div class="w-100 p-0 m-0" *ngIf="tiedMatch.length">
+            <h3 class="bet-title mb-0">Tied Match Bets </h3>
+            <div class="table-responsive">
+              <table class="table table-bordered table-striped mb-0">
+                <thead>
+                  <tr>
+                    <!-- <th class="text-center">#</th> -->
+                    <th class="text-center">Rate</th>
+                    <th class="text-center">Amt.</th>
+                    <th class="text-center">Mode</th>
+                    <th class="text-center">Team</th>
+                    <th class="text-center">Result</th>
+                    <th class="text-center">P&L</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <ng-container *ngFor="let d of tiedMatch">
+                    <tr>
+                      <td class="text-center"> {{ d.Odds }}
+                      </td>
+                      <td class="text-center"> {{ d.Stack }}
+                      </td>
+                      <td class="text-center"> {{ d.Type }}
+                      </td>
+                      <td class="text-center"> {{ d.selectionName }}
+                      </td>
+                      <td class="text-center"> {{ d.winner }}
+                      </td>
+                      <td class="text-center"> {{ d.Profit - d.Liability }}
+                      </td>
+                    </tr>
+                  </ng-container>
+                  <tr role="row" class="b-table-empty-row" *ngIf="tiedMatch.length === 0">
+                    <td colspan="6" role="cell" class="">
+                      <div role="alert" aria-live="polite">
+                        <div class="text-center my-2">There are no records to show</div>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="bet-amount" [ngClass]="tiedMatchFinalValue > -1 ? 'text-success' : 'text-danger'">
+              You {{tiedMatchFinalValue >-1?'Won':'Lost'}} {{tiedMatchFinalValue}}/- Coins.
+            </div>
+            <br>
+          </div>
+          <!-- Tied Match code end-->
+
+          <!-- Fancy Bets code -->
+          <div class="w-100 p-0 m-0" *ngIf="fancy.length">
+            <h3 class="bet-title mb-0">Fancy Bets </h3>
+            <div class="table-responsive">
+              <table class="table table-bordered table-striped mb-0">
+                <thead>
+                  <tr>
+                    <!-- <th class="text-center">#</th> -->
+                    <th class="text-center">Fancy</th>
+                    <th class="text-center">Runs</th>
+                    <th class="text-center">Rate</th>
+                    <th class="text-center">Amt.</th>
+                    <th class="text-center">Mode</th>
+                    <th class="text-center">Result</th>
+                    <th class="text-center">P&L</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <ng-container *ngFor="let d of fancy">
+                    <tr>
+                      <td class="text-center"> {{ d.Fancy }}
+                      </td>
+                      <td class="text-center"> {{ d.Runs }}
+                      </td>
+                      <td class="text-center"> {{ d.Rate }}
+                      </td>
+                      <td class="text-center"> {{ d.Amt }}
+                      </td>
+                      <td class="text-center"> {{ d.Mode }}
+                      </td>
+                      <td class="text-center"> {{ d.Result }}
+                      </td>
+                      <td class="text-center" *ngIf="d.Profit > 0"> {{ d.Profit }}
+                      </td>
+                      <td class="text-center" *ngIf="d.Liability < 0">{{ d.Liability }}</td>
+                    </tr>
+                  </ng-container>
+                  <tr role="row" class="b-table-empty-row" *ngIf="fancy.length === 0">
+                    <td colspan="7" role="cell" class="">
+                      <div role="alert" aria-live="polite">
+                        <div class="text-center my-2">There are no records to show</div>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="bet-amount" [ngClass]="fancyFinalValue > -1 ? 'text-success' : 'text-danger'">
+              You {{fancyFinalValue >-1?'Won':'Lost'}} {{fancyFinalValue}}/- Coins.
+            </div>
+            <br>
+          </div>
+          <!-- Fancy Bets code end-->
+
+          <!--  -->
+          <h3 class="bet-title title-2 mb-0">Match Plus Minus </h3>
+          <div class="bet-amount" [ngClass]="totalPlusMinus > -1 ? 'text-success' : 'text-danger'">
+            You {{totalPlusMinus >-1?'Won':'Lost'}}
+            {{totalPlusMinus}}/- Coins.
+          </div>
+          <!--  -->
+          <br><br>
+          <!--  -->
+          <h3 class="bet-title title-2 mb-0">My Commission </h3>
+          <div class="bet-amount" [ngClass]="commission > -1 ? 'text-success' : 'text-danger'">
+            You {{commission >-1?'Won':'Lost'}} {{commission}}/- Coins.
+          </div>
+          <!--  -->
+
+          <br><br>
+          <!--  -->
+          <h3 class="bet-title title-2 mb-0">Amount after commission and share </h3>
+          <div class="bet-amount" [ngClass]="totalPlusMinus > -1 ? 'text-success' : 'text-danger'">
+            You {{totalPlusMinus >-1?'Won':'Lost'}}
+            {{totalPlusMinus + commission}}
+            <!-- {{(totalPlusMinus) > 0 ? totalPlusMinus - commission : totalPlusMinus}} -->
+            /- Coins.
+          </div>
+          <!--  -->
+
+          <br><br>
+          <!--  -->
+          <h3 class="bet-title title-2 mb-0">Mob. App. Charges </h3>
+          <div class="bet-amount text-danger">
+            You Lost 0/- Coins
+          </div>
+          <!--  -->
+
+          <br><br>
+          <!--  -->
+          <h3 class="bet-title title-2 mb-0">Net Plus Minus </h3>
+          <div class="bet-amount" [ngClass]="totalPlusMinus > -1 ? 'text-success' : 'text-danger'">
+            You {{totalPlusMinus >-1?'Won':'Lost'}}
+            {{totalPlusMinus + commission}}
+            <!-- {{(totalPlusMinus) > 0 ? totalPlusMinus - commission : totalPlusMinus}} -->
+            /- Coins.
+          </div>
+          <!--  -->
+
+          <br><br>
+          <!--  -->
+          <div class="w-100 mb-5">
+            <a class="bet-title title-2 mb-0 d-block" routerLink="/ledger">Back to List </a>
+          </div>
+          <!--  -->
+          <!-- <div>
+            <h5> My Commission {{commission}} </h5>
+            <h5> Match Plus Minus {{matchOddsFinalValue + fancyFinalValue}} </h5>
+            <h5> Amount after commission and share {{(matchOddsFinalValue + fancyFinalValue) > 0 ? matchOddsFinalValue +
+              fancyFinalValue - commission : matchOddsFinalValue + fancyFinalValue}} </h5>
+            <br />
+          </div> -->
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- <app-footer></app-footer> -->
+</div>

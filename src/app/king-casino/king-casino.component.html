@@ -1,0 +1,16 @@
+<div id="wrapper">
+  <app-header></app-header>
+  <app-sidebar></app-sidebar>
+  <div class="content-page">
+    <div class="content">
+      <div class="container-fluid">
+        <div class="row mt-0 mt-lg-3 px-lg-0">
+          <ng-container>
+            <iframe [src]="url | safeUrl" style="height: 85vh" width="100%" allowfullscreen="" frameborder="0"></iframe>
+          </ng-container>
+        </div>
+      </div>
+    </div>
+  </div>
+  <app-footer></app-footer>
+</div>

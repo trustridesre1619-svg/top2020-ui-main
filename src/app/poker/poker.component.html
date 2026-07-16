@@ -1,0 +1,28 @@
+<div id="wrapper">
+  <app-header></app-header>
+  <!-- <app-sidebar></app-sidebar> -->
+  <div class="content-page m-0">
+    <div class="content">
+      <div class="container-fluid">
+        <div class="row mt-0 mt-lg-3 px-lg-0" *ngIf="isGameEnable">
+          <ng-container>
+            <iframe [src]="pokerUrl | safeUrl" class="h_85vh" width="100%" allowfullscreen="" frameborder="0"></iframe>
+          </ng-container>
+        </div>
+
+        <div class="col-10 col-md-3 m-auto pt-5" *ngIf="!isGameEnable">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="text-center text-secondary">
+                Entertainment Limit <br />
+                Is over <br />
+                Contact upline !
+              </h5>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- <app-footer></app-footer> -->
+</div>

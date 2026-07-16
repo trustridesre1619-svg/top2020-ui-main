@@ -1,0 +1,76 @@
+<div id="wrapper">
+    <app-header></app-header>
+    <div class="container dashboard_content">
+
+        <div class="w-100">
+            <div id="filter" class="w-100">
+                <div class="row justify-content-between option-row">
+                    <div class="col-md-12">
+                        <div class="row align-items-center">
+                            <div class="col-md-3 col-6 mb-sm-1">
+                                <input name="date" type="date" autocomplete="off" (change)="getDate($event)"
+                                    placeholder="Select Date" class="form-control" />
+                            </div>
+                            <div class="col-md-2 col-6 mb-sm-1">
+                                <button class="btn btn-success" (click)="result()">Submit</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="btn-groups mt-4">
+                @for (s of sportData; track s) {
+                <button class="btn btn-secondary me-1 mb-1"
+                    [ngClass]="this.sportId == s.id ? 'btn-success' : 'btn-secondary'" type="submit"
+                    (click)="getSportId(s.id)">
+                    {{ s.name }}
+                </button>
+                }
+            </div>
+            <div class="mt-4">
+                <div class="table-responsive">
+                    <table class="table table-striped table-bordered">
+                        <thead>
+                            <tr role="row">
+                                <th class="w-20px">ID</th>
+                                <th class="w-274px">Match Name</th>
+                                <th class="w-110px">Market Name</th>
+                                <th class="sorting_desc">Date</th>
+                                <th class="w-550px">Winner Name</th>
+                                <th>Winner Result</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @for (result of data | paginate : { id: 'password', itemsPerPage: itemsPerPage, currentPage:
+                            page, totalItems: totalPages }; let i = $index; track
+                            result) {
+                            <tr role="row" class="odd">
+                                <td class="dtr-control" tabindex="0">{{ itemsPerPage * (page - 1) + i + 1 }}</td>
+                                <td>
+                                    <!-- {{ result.date | date : 'shortDate' }}  -->
+                                    <!-- {{ result.MatchName }} -->
+                                    {{ result.MatchName.split(')')[0] + ')' }}
+                                </td>
+                                <td>{{ result.MarketName }}</td>
+                                <!-- <td>{{ result.isFancy ? result.SelectionName : result.MarketName }}</td> -->
+                                <td class="sorting_1">{{ result.date | date : 'medium' }}</td>
+                                <td>{{ result.SelectionName }}</td>
+                                <td>{{ result.result }}</td>
+                            </tr>
+                            }
+                        </tbody>
+                    </table>
+                    @if (!data.length) {
+                    <div>
+                        <p class="text-center">No Data Available</p>
+                    </div>
+                    }
+                    <br />
+                    <div class="text-center">
+                        <pagination-controls (pageChange)="result($event)" id="password"> </pagination-controls>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

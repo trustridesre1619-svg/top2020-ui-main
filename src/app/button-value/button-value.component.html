@@ -1,0 +1,43 @@
+<div id="wrapper">
+  <!-- Modal -->
+  <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-md">
+      <div class="modal-content">
+        <div class="modal-header justify-content-end bg-transparent border-0">
+          <button data-bs-dismiss="modal" aria-label="Close" class="btn btn-danger">Close</button>
+        </div>
+        <div class="modal-body p-0">
+          <div class="card_container pb-4">
+            <form [formGroup]="buttonForm" (ngSubmit)="submitStake()">
+              <div class="setting_input_box">
+                <label>Set button values</label>
+                <div class="setting_button_box">
+                  <div *ngFor="let i of stake; let j = index">
+                    <div class="input-group">
+                      <input maxlength="7" type="number" class="form-control" formControlName="stack_{{ j }}" [value]="i" [id]="j" />
+                    </div>
+                  </div>
+                </div>
+                <div class="d-flxe gap-1">
+                  <button type="submit" class="btn action_btn btn btn-primary">Save</button>
+                </div>
+              </div>
+              <div class="error" *ngIf="errorMessages.stake_limit.status">
+                {{ errorMessages.stake_limit.msg }}
+              </div>
+              <div class="error" *ngIf="errorMessages.stake_already.status">
+                {{ errorMessages.stake_already.msg }}
+              </div>
+              <div class="error" *ngIf="errorMessages.must_be_number.status">
+                {{ errorMessages.must_be_number.msg }}
+              </div>
+              <div class="error" *ngIf="errorMessages.must_be_greater_than_zero.status">
+                {{ errorMessages.must_be_greater_than_zero.msg }}
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,166 @@
+<div id="wrapper">
+  <app-header></app-header>
+  <!-- <app-sidebar></app-sidebar> -->
+  <div class="content-page m-0">
+    <div class="content">
+      <div class="container">
+
+        <div class="dashboard-tabs">
+          <div class="dash-ul">
+            <ul id="nav-tabs" role="tablist"
+              class="nav nav-pills text-nowrap justify-content-lg-center overflowX-auto border-0">
+              <li class=" nav-item position-relative item_main" *ngFor="let sport of sportList | orderBy : ['order']">
+                <a class="nav-item nav-link" id="nav-{{ sport.name }}-tab" [queryParams]="sport.qr"
+                  routerLink="{{ sport.url }}" [ngClass]="activeSport == sport.id ? 'sportActive' : ''">
+                  <img class="dash-icon" src="assets/image/{{ sport.name | lowercase }}.png" />
+
+                  <span class=""> {{ sport.name }}</span>
+                  <!-- <span class="sport_count">
+                    {{ (matchList | filterByImpure : ['sportid'] : sport.id : true).length }}
+                  </span> -->
+                </a>
+              </li>
+
+
+            </ul>
+          </div>
+
+          <div id="tabs-collapse" class="tab-content p-1">
+            <div id="nav-All" class="tab-pane fade active show">
+              <div class="row mx-0">
+                <div class="col-md-12 all-dash-tabs px-0"></div>
+              </div>
+            </div>
+            <!--- match List area-->
+            <div aria-labelledby="nav-CRICKET-tab" id="nav-CRICKET" role="tabpanel" class="tab-pane fade active show">
+              <div class="filter-buttons py-2" *ngIf="isGreyhound">
+                @for (option of countryOptions; track option) {
+                <button class="btn btn-sm me-2" [ngClass]="selectedCountry == option ? 'btn-warning' : 'btn-dark'"
+                  (click)="selectedCountry = option">
+                  {{ option }}
+                </button>
+                }
+              </div>
+              <div class="mb-2 home match-index-row">
+                @for (s of sportList | filterBy : ['id'] : activeSport : true | orderBy : ['order']; track s) {
+                @if ((matchList | filterByImpure : ['sportid'] : activeSport
+                || s.id : true | filterByImpure : ['inPlay'] : inPlay).length) {
+                <!-- <div *ngIf="!isGreyhound" aria-labelledby="nav-CRICKET-tab" id="nav-CRICKET" role="tabpanel"
+                  class="tab-pane fade active show">
+                  <div class="row matched-row text-color py-1 my-2 market-title-row border-0">
+                    <div class="col-lg-5 col-xl-6">
+                      <img src="assets/img/{{ s.name + '-m' | lowercase }}.png" alt="{{ s.name }}" title="{{ s.name }}"
+                        width="20px" />
+                      <span class="ps-2 text-sport">{{ s.name }}</span>
+                    </div>
+
+                    <div class="col-5 col-xl-6 col-xs-none text-color text-end">
+                      <div class="row m-0">
+                        <div class="col text-center">1</div>
+                        <div class="col text-center"><span>X</span></div>
+                        <div class="col text-center">2</div>
+                      </div>
+                    </div>
+                  </div>
+                </div> -->
+                } @if (!isGreyhound) { @for ( match of matchList | filterByImpure : ['sportid'] : activeSport ||
+                s.id : true | filterByImpure : ['inPlay'] : inPlay |
+                orderBy : ['-inPlay'] ; track match) {
+                <div class="bg-martets">
+                  <a routerLink="/event/{{ match.matchid }}/{{ match.marketid ? match.marketid : match.matchid }}/{{ match.sportid }}"
+                    title="{{ match.matchName }}" class="text-decoration-none">
+                    <div class="row" style="padding-top:15px;">
+                      <div class="col-xs-12 top-time-dtl in-play-right-box-color d-md-none">
+                        {{ match.MstDate | date : 'mediumDate' : 'IST'}}&nbsp;&nbsp;{{ match.MstDate | date :
+                        'shortTime' : 'IST'}}
+                      </div>
+                      <div
+                        class="col-md-10 col-lg-10 col-sm-9 col-xs-12 in-play-row-left ps-0 pe-1 p-md-0 overflow-hidden">
+                        <div class="match-detail-container d-flex" style="padding: 9px 10px">
+                          <div
+                            class="cricket-button cricket-button-new-b d-flex align-items-center justify-content-center">
+                            <img src="../../assets/image/{{ match.sportname }}.webp" height="80"
+                              style="transform: scale(1.2);">
+                          </div>
+                          <div class="match-title">
+                            <p class="team-name-font-color ">
+                              {{ match.matchName }}
+                            </p>
+                            <p class="mb-0 fs-11">
+                              ({{ match.series_name }})
+                            </p>
+                            <div class="match-info">
+                              <p class="fs-13 mb-0">Match Bets : {{match.match_bets_count}}</p>
+                              <p class="mb-0">
+                                <span class="inplay_txt blinking-inplay" *ngIf="match?.inPlay"
+                                  style="color:red">In-Play</span>
+                              </p>
+                              <p class="mb-0" *ngIf="activeSport == 4">Session Bets :
+                                {{match.session_bets_count}}
+                              </p>
+                            </div>
+
+                          </div>
+                        </div>
+                      </div>
+                      <div
+                        class="col-md-2 col-lg-2 d-none d-md-block in-play-row-right in-play-right-box-color align-content-center">
+                        <div class="match-time-dtl">
+                          <p class="match-time-dtl-date">
+                            {{ match.MstDate | date : 'mediumDate' : 'IST'}}
+                          </p>
+                          <!-- <p class="match-time-dtl-mounth">November</p> -->
+                          <p class="match-time-dtl-mounth">
+                            {{ match.MstDate | date : 'shortTime' : 'IST'}}
+                          </p>
+                          <p></p>
+                        </div>
+                      </div>
+                    </div>
+                  </a>
+
+                </div>
+                } }
+
+                <ng-container *ngIf="isGreyhound">
+                  <ng-container *ngFor="let match of horseRace | filterBy : ['country_code'] : selectedCountry">
+                    <div class="bg-martets bg-hourse_martets">
+                      <div class="row market-data mx-0 text-capitalize py-2 sport-list">
+                        <div class="col-md-4 col-8 align-self-center">
+                          <div class="team-name mb-2 my-lg-2">
+                            <span class="tn-icons">
+                              <i class="mdi mdi-timer-outline"></i>
+                            </span>
+                            <div class="lh-13">
+                              <p class="match_name mb-0">
+                                {{ match.matchName }}
+                              </p>
+                              <small class="mb-0 series_name">{{ match.MstDate | date : 'mediumDate' : 'IST'
+                                }}</small>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="col-md-6 col-12 ms-auto align-self-center mx-0 px-lg-0">
+                          <ng-container *ngFor="let m of match.times">
+                            <button routerLink="/event/{{ match.matchid }}/{{ m.marketId }}/{{ match.sportid }}"
+                              class="whitebk">
+                              {{ m.time | date : 'shortTime' : '+0500' }}
+                            </button>
+                          </ng-container>
+                        </div>
+                      </div>
+                    </div>
+                  </ng-container>
+                </ng-container>
+
+                }
+              </div>
+            </div>
+            <!--- match List area-->
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

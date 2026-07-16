@@ -1,0 +1,45 @@
+.bg-red {
+  background-color: #feafb2;
+}
+
+.bg-blue {
+  background-color: #8dd2f0;
+}
+.pagination {
+  max-width: 100%;
+  overflow: auto;
+}
+
+.pagination {
+  display: -ms-flexbox;
+  display: flex;
+  padding-left: 0;
+  list-style: none;
+  border-radius: 0.25rem;
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pagination li {
+  padding: 10px 15px;
+  border: 1px solid #ccc;
+  margin: 0 1px;
+  border-radius: 0px;
+}
+
+li {
+  display: list-item;
+  text-align: -webkit-match-parent;
+}
+
+.pagination a {
+  letter-spacing: 0.5px;
+  font-size: 14px;
+  color: #030303;
+  text-decoration: none;
+  background-color: transparent;
+}

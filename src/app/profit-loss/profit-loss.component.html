@@ -1,0 +1,151 @@
+<div id="wrapper">
+  <app-header></app-header>
+  <!-- <app-sidebar></app-sidebar> -->
+  <div class="content-page m-0">
+    <div class="content">
+      <div class="container">
+        <div class="account-ui">
+
+          <div class="row g-2 align-items-center px-1">
+            <div class="col-md-2 col-6 mb-sm-1">
+              <input name="date" type="date" autocomplete="off" placeholder="Select Date" class="form-control"
+                [(ngModel)]="pages.start_date" />
+            </div>
+            <div class="col-md-2 col-6 mb-sm-1">
+              <input name="date" type="date" autocomplete="off" placeholder="Select Date" class="form-control"
+                [(ngModel)]="pages.end_date" />
+            </div>
+
+            <div class="col-md-2 col-6 mb-sm-1">
+              <select name="mode" class="form-control form-select" [(ngModel)]="pages.sport_id">
+                <option value="0">All</option>
+                <ng-container *ngFor="let sport of sportList">
+                  <option value="{{ sport.id }}">{{ sport.name }}</option>
+                </ng-container>
+              </select>
+              <!---->
+            </div>
+            <!---->
+            <!---->
+            <!-- <div class="col-md-4 col-12 mb-sm-1 d-md-none">
+              <div class="d-flex mx-0 py-2 overflow-x">
+                <div class="text-center px-11">
+                  <button id="0" (click)="pages.sport_id = 0; getProfits()" class="btn btn-bggradient text-white py-3 w-100 text-center">All</button>
+                </div>
+                <div class="text-center px-11 text-nowrap" *ngFor="let sport of sportList">
+                  <button id="{{ sport.id }}" (click)="pages.sport_id = sport.id; getProfits()" class="btn btn-bggradient text-white py-3 w-100 text-center">
+                    {{ sport.name }}
+                  </button>
+                </div>
+              </div>
+            </div> -->
+
+            <div class="col-md-2 col-6 mb-sm-1">
+              <button class="btn-get" (click)="getProfits()">Search</button>
+            </div>
+          </div>
+
+          <div id="Profit-Loss" class="collapse show">
+            <div class="card-box mb-0">
+              <div class="w-100">
+                <span class="badge bg-graydark py-2 px-3 text-color">{{ sportName }}</span>
+              </div>
+              <div class="table-responsive">
+                <table class="table mb-0 table-bordered table-striped">
+                  <thead>
+                    <tr>
+                      <th class="text-capitalize">settled date</th>
+                      <th class="text-capitalize">event id</th>
+                      <th class="text-capitalize">event name</th>
+                      <th class="text-capitalize">profit / loss</th>
+                    </tr>
+                  </thead>
+                  <tbody *ngIf="profits.length == 0 && casinoProfit.length == 0">
+                    <tr>
+                      <td colspan="4" class="text-dark text-center">Data not available</td>
+                    </tr>
+                  </tbody>
+                  <tbody *ngIf="profits.length > 0 && !isCasino">
+                    <ng-container *ngFor="let profit of profits | paginate : pagination; let i = index">
+                      <tr (click)="innercollapse(profit, i)" style="cursor: pointer">
+                        <td>{{ profit.settle_date | date:'EEE, dd MMM yy ' : 'IST' }} {{ profit.settle_date | date :
+                          'shortTime' : 'IST'}}</td>
+                        <td>{{ profit.matchId }}</td>
+                        <td class="fw-600 text-underline">{{ profit.EventName }}</td>
+                        <td [ngClass]="profit.PnL > -1 ? 'text-primary' : 'text-danger'">{{ profit.PnL }}</td>
+                      </tr>
+                      <tr *ngIf="profit.innerData" class="collapse" id="A{{ profit.matchId }}">
+                        <td colspan="4">
+                          <div>
+                            <table class="table">
+                              <thead>
+                                <tr class="">
+                                  <th>Sno</th>
+                                  <th>Market Name</th>
+                                  <th>P_L</th>
+                                  <th>Comm</th>
+                                  <th>CreatedOn</th>
+                                  <th>Action</th>
+                                </tr>
+                              </thead>
+                              <tbody>
+                                <tr *ngFor="let inner of profit.innerData; let iO = index">
+                                  <td>{{ iO + 1 }}</td>
+                                  <td>{{ inner.MarketName }}</td>
+                                  <td>
+                                    <div class="text-danger" *ngIf="checkSign(inner.PnL) == -1">
+                                      {{ inner.PnL }}
+                                    </div>
+                                    <div class="text-success" *ngIf="checkSign(inner.PnL) == 1">
+                                      {{ inner.PnL }}
+                                    </div>
+                                  </td>
+                                  <td>
+                                    <div class="text-danger" *ngIf="checkSign(inner.Comm) == -1">
+                                      {{ inner.Comm }}
+                                    </div>
+                                    <div class="text-success" *ngIf="checkSign(inner.Comm) == 1">
+                                      {{ inner.Comm }}
+                                    </div>
+                                  </td>
+                                  <td>{{ inner.MstDate | date:'dd MMM yyyy ' : 'IST' }} {{ inner.MstDate | date :
+                                    'shortTime' : 'IST'}}</td>
+                                  <td>
+                                    <a [queryParams]="{
+                                        matchId: inner.matchId,
+                                        marketId: inner.MarketId,
+                                        userId: inner.UserId,
+                                        username: inner.mstruserid,
+                                        fancyId: inner.fancyId,
+                                        type: 'pl'
+                                      }" [routerLink]="'/bet-history'"
+                                      class="btn btn-success btn-sm text-decoration-none"
+                                      style="color: #fff !important">
+                                      Show Bet
+                                    </a>
+                                  </td>
+                                </tr>
+                              </tbody>
+                            </table>
+                            <div>
+                              <div class="text-center">
+                                <pagination-controls (pageChange)="getTypeData($event)" [autoHide]="true">
+                                </pagination-controls>
+                              </div>
+                            </div>
+                          </div>
+                        </td>
+                      </tr>
+                    </ng-container>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <!---->
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- <app-footer></app-footer> -->
+</div>

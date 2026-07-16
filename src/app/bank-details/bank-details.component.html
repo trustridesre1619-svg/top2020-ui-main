@@ -1,0 +1,72 @@
+<div id="wrapper">
+  <app-header></app-header>
+  <!-- <app-sidebar></app-sidebar> -->
+  <div class="content-page m-0">
+    <div class="content">
+      <div class="container">
+        <div class="account-ui">
+          <div class="card-headings d-flex">
+            <!-- <h2 class="m-0">Bank Details</h2> -->
+            <div class="ms-auto ms-auto align-self-end">
+              <button class="btn btn-dark btn-sm fs-12" (click)="manage()">Add Bank</button>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-bordered table-striped">
+              <thead>
+                <tr>
+                  <th scope="col">Bank Name</th>
+                  <th scope="col">Account Name</th>
+                  <th scope="col">Account Number</th>
+                  <th scope="col">IFSC Code</th>
+                  <th scope="col">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let item of data; let i = index">
+                  <td>{{ item.bank_name }}</td>
+                  <td>{{ item.account_name }}</td>
+                  <td>{{ item.account_number }}</td>
+                  <td>{{ item.ifsc_code }}</td>
+                  <td>
+                    <button class="btn btn-light btn-sm me-1" (click)="manage(item)">
+                      <img src="./assets/image/edit.png" />
+                    </button>
+                    <button class="btn btn-danger btn-sm me-1" (click)="remove(item)">
+                      <img src="./assets/image/delete.png" />
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- <app-footer></app-footer> -->
+</div>
+
+<div class="modal fade" id="bankModal" tabindex="-1" role="dialog">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div>{{ model.id ? 'Edit' : 'Add' }} Bank</div>
+        <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      @if(fields.length){
+      <div class="modal-body">
+        <form [formGroup]="form" id="bankform">
+          <formly-form [form]="form" [fields]="fields" [model]="model" class="row formly-form1"></formly-form>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="submit" form="bankform" class="btn btn-success" (click)="save()">Save</button>
+      </div>
+      }
+    </div>
+  </div>
+</div>

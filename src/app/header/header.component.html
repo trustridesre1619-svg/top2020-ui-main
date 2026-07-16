@@ -1,0 +1,236 @@
+<header class="navbar-fixed-top navbar-inverse">
+  <nav class="navbar navbar-expand-lg bg-transparent py-0">
+    <div class="container-fluid p-0">
+      <div class="d-flex align-self-baseline">
+        <a routerLink="/userhome" class="logo mt-1" style="padding: 3px !important">
+          <!-- <img src="assets/image/bsf2020GroupLogo.png" alt=""> -->
+          <img [src]="api?.domain?.logo" alt="{{ api?.domain?.name }}" class="" />
+        </a>
+        <span class="user_profile_detail">
+          <span class="header-user-nm">{{ userData?.mstruserid }} ({{ userData?.mstrname }})</span>
+          <span class="header-user-coins fs-12">Coins : {{ userData?.balance }} &nbsp;&nbsp; Total Exp. : {{ userData?.liability }}</span>
+          <span> </span>
+        </span>
+      </div>
+
+      <button class="navbar-toggle d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasExample" aria-controls="offcanvasExample">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <li class="nav-item" routerLinkActive="active_route">
+            <a class="nav-link" routerLink="/userhome"><span>HOME</span></a>
+          </li>
+          <li class="nav-item" routerLinkActive="active_route">
+            <a class="nav-link" routerLink="/poker"><span>GAMES</span></a>
+          </li>
+          <li class="nav-item" routerLinkActive="active_route">
+            <a class="nav-link" routerLink="/home"><span>Inplay</span></a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link"><span>MatKa</span></a>
+          </li>
+          <li class="nav-item" routerLinkActive="active_route">
+            <a class="nav-link" routerLink="/home" [queryParams]="qr"><span>Football</span></a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" (click)="logout()"><span>Logout</span></a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<div class="mt-5em"></div>
+
+<div class="marquee-div" *ngIf="api.domain?.user_headline">
+  <marquee onmouseover="this.stop();" onmouseout="this.start();" class="marquee_style" [ngClass]="api.domain?.user_headline ? '' : 'd-none'">
+    {{ api.domain?.user_headline == 'undefined' ? null : api.domain?.user_headline }}
+  </marquee>
+</div>
+<div class="marquee-div bg-danger2" [ngClass]="api.domain?.user_headline ? 'mt-0  mb-2' : ''" *ngIf="api.domain?.admin_headline">
+  <marquee onmouseover="this.stop();" onmouseout="this.start();" class="text-white">{{ api.domain?.admin_headline }} </marquee>
+</div>
+
+<!-- side bar -->
+
+<div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasExample" aria-labelledby="offcanvasExampleLabel">
+  <div class="offcanvas-header pb-0 justify-content-end">
+    <button type="button" class="bg-transparent border-0" data-bs-dismiss="offcanvas" aria-label="Close">
+      <img src="../../assets/image/close.png" width="16px" class="white_fff" />
+    </button>
+  </div>
+  <div class="offcanvas-body p-0">
+    <div class="menu__wrap position-relative" style="z-index: 9999 !important">
+      <ul data-menu="main" class="menu__level menu__level--current">
+        <li class="menu__item">
+          <a class="menu__link" data-bs-dismiss="offcanvas" aria-label="Close" routerLinkActive="routeActive" routerLink="/home">IN PLAY</a>
+          <img src="../../assets/image/arrow.svg" class="arrow-w" />
+        </li>
+        <li class="menu__item">
+          <a class="menu__link" data-bs-dismiss="offcanvas" aria-label="Close" routerLinkActive="routeActive" routerLink="/rules">RULES</a>
+          <img src="../../assets/image/arrow.svg" class="arrow-w" />
+        </li>
+        <li class="menu__item">
+          <a class="menu__link" data-bs-dismiss="offcanvas" aria-label="Close" routerLinkActive="routeActive" routerLink="/ledger">LEDGER </a>
+          <img src="../../assets/image/arrow.svg" class="arrow-w" />
+        </li>
+        <li class="menu__item">
+          <a class="menu__link" data-bs-dismiss="offcanvas" aria-label="Close" routerLinkActive="routeActive" routerLink="/change-password">PASSWORD</a>
+          <img src="../../assets/image/arrow.svg" class="arrow-w" />
+        </li>
+        <!-- <li class="menu__item">
+          <a class="menu__link" data-bs-dismiss="offcanvas" aria-label="Close" routerLinkActive="routeActive"
+            routerLink="/home">UPCOMING</a>
+          <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024" height="1em"
+            width="1em" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M884 256h-75c-5.1 0-9.9 2.5-12.9 6.6L512 654.2 227.9 262.6c-3-4.1-7.8-6.6-12.9-6.6h-75c-6.5 0-10.3 7.4-6.5 12.7l352.6 486.1c12.8 17.6 39 17.6 51.7 0l352.6-486.1c3.9-5.3.1-12.7-6.4-12.7z">
+            </path>
+          </svg>
+        </li> -->
+        <li class="menu__item">
+          <a class="menu__link" data-bs-dismiss="offcanvas" aria-label="Close" routerLinkActive="routeActive" routerLink="/poker">GAMES</a>
+          <img src="../../assets/image/arrow.svg" class="arrow-w" />
+        </li>
+        <li class="menu__item">
+          <a class="menu__link" data-bs-dismiss="offcanvas" aria-label="Close" routerLinkActive="routeActive" routerLink="/setting">SETTINGS</a>
+          <img src="../../assets/image/arrow.svg" class="arrow-w" />
+        </li>
+
+        <li class="menu__item">
+          <a class="menu__link" data-bs-dismiss="offcanvas" aria-label="Close" routerLinkActive="routeActive" routerLink="/tournament">TOURNAMENT</a>
+          <img src="../../assets/image/arrow.svg" class="arrow-w" />
+        </li>
+
+        <li class="menu__item">
+          <a class="menu__link" data-bs-dismiss="offcanvas" aria-label="Close" routerLinkActive="routeActive" routerLink="/logs">Logs </a>
+          <img src="../../assets/image/arrow.svg" class="arrow-w" />
+        </li>
+        <li class="menu__item">
+          <a class="menu__link" data-bs-dismiss="offcanvas" aria-label="Close" routerLinkActive="routeActive" routerLink="/account-statement">STATEMENT </a>
+          <img src="../../assets/image/arrow.svg" class="arrow-w" />
+        </li>
+        <li class="menu__item">
+          <a class="menu__link" data-bs-dismiss="offcanvas" aria-label="Close" routerLinkActive="routeActive" routerLink="/profit-loss">Profit Loss </a>
+          <img src="../../assets/image/arrow.svg" class="arrow-w" />
+        </li>
+
+        <li class="menu__item">
+          <a class="menu__link" data-bs-dismiss="offcanvas" aria-label="Close" routerLinkActive="routeActive" routerLink="/bet-history">Bet History </a>
+          <img src="../../assets/image/arrow.svg" class="arrow-w" />
+        </li>
+
+        <li class="menu__item">
+          <a class="menu__link" data-bs-dismiss="offcanvas" aria-label="Close" routerLinkActive="routeActive" routerLink="/login-history">Login History </a>
+          <img src="../../assets/image/arrow.svg" class="arrow-w" />
+        </li>
+        <li class="menu__item">
+          <a class="menu__link" data-bs-dismiss="offcanvas" aria-label="Close" routerLinkActive="routeActive" routerLink="/password-history">Password History </a>
+          <img src="../../assets/image/arrow.svg" class="arrow-w" />
+        </li>
+        <li class="menu__item" *ngIf="showDeposit">
+          <a class="menu__link" data-bs-dismiss="offcanvas" aria-label="Close" routerLinkActive="routeActive" routerLink="/request">Request Details </a>
+          <img src="../../assets/image/arrow.svg" class="arrow-w" />
+        </li>
+        <li class="menu__item" *ngIf="showDeposit">
+          <a class="menu__link" data-bs-dismiss="offcanvas" aria-label="Close" routerLinkActive="routeActive" routerLink="/banks">Banks Details </a>
+          <img src="../../assets/image/arrow.svg" class="arrow-w" />
+        </li>
+        <li class="menu__item" *ngIf="showDeposit">
+          <a class="menu__link" data-bs-dismiss="offcanvas" aria-label="Close" routerLinkActive="routeActive" routerLink="/deposit">Deposit </a>
+          <img src="../../assets/image/arrow.svg" class="arrow-w" />
+        </li>
+        <li class="menu__item" *ngIf="showDeposit">
+          <a class="menu__link" data-bs-dismiss="offcanvas" aria-label="Close" routerLinkActive="routeActive" routerLink="/withdraw">Withdraw </a>
+          <img src="../../assets/image/arrow.svg" class="arrow-w" />
+        </li>
+
+        <li class="menu__item">
+          <a class="menu__link" data-bs-dismiss="offcanvas" aria-label="Close" data-submenu="submenu-3" (click)="logout()">LOGOUT</a>
+        </li>
+      </ul>
+    </div>
+    <div class="img-foot">
+      <img src="../../assets/image/top2020-logo2.webp" width="120" />
+    </div>
+  </div>
+</div>
+
+<!-- // side bar -->
+
+<div class="modal fade" id="casinoBalance" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">View Image</h5>
+        <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <input type="number" class="form-control" [(ngModel)]="casinoAmount" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary" (click)="saveCasinoTransfer()">Save changes</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="viewOpenBetsModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Open Bets</h5>
+        <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body p-1 bg-graydark">
+        <div class="table-responsive">
+          <table class="table mb-0">
+            <thead>
+              <tr>
+                <th>Match</th>
+                <th>Market</th>
+                <th>Odds</th>
+                <th>Stakes</th>
+                <th>Date</th>
+                <th>P/L</th>
+              </tr>
+            </thead>
+
+            <!---->
+            <tbody class="table mb-0" *ngIf="bets == undefined || bets?.length == 0">
+              <tr>
+                <td colspan="4" class="text-center">No Data</td>
+              </tr>
+            </tbody>
+            <tbody class="table mb-0" *ngIf="bets != undefined || bets?.length != 0">
+              <tr *ngFor="let bet of bets" [ngClass]="{ back: bet.isBack == '0', lay: bet.isBack == '1' }" (click)="navigateToEvent(bet)">
+                <td class="">{{ bet.matchName }}</td>
+                <td class="">{{ bet.marketName }}</td>
+                <td class="">{{ bet.Odds | number : '1.0' }}</td>
+                <td class="">{{ bet.Stack }}</td>
+                <td class="">{{ bet.MstDate | date : 'medium' }}</td>
+                <td class="" [ngClass]="bet.P_L > -1 ? 'text-success' : 'text-danger'">{{ bet.P_L }}</td>
+              </tr>
+            </tbody>
+          </table>
+          <!---->
+        </div>
+      </div>
+      <!-- <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+              <button type="button" class="btn btn-primary">Save changes</button>
+          </div> -->
+    </div>
+  </div>
+</div>

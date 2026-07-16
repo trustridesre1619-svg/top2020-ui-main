@@ -1,0 +1,105 @@
+.rules-main-container {
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.16), 0 3px 6px rgba(0, 0, 0, 0.23) !important;
+  background-color: #fff !important;
+  border-radius: 2px !important;
+  width: 70% !important;
+  margin: 35px auto 0 !important;
+  position: inherit !important;
+  padding-top: 5px;
+}
+.nav-pills .nav-link {
+  background: #bdbdbd;
+  border-radius: 0px;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.16), 0 3px 6px rgba(0, 0, 0, 0.23) !important;
+  width: 100px;
+  height: 50px;
+  color: #fff;
+  text-align: center;
+  line-height: 2;
+  cursor: pointer;
+  font-size: 16px;
+}
+.nav-pills .nav-link.active,
+.nav-pills .show > .nav-link {
+  background-color: #6e8fc9;
+}
+.hindi-note-text,
+.english-note-text {
+  width: 90% !important;
+  margin: 20px 5% 0 !important;
+  padding: 0 !important;
+  box-shadow: 0 0 2px rgba(0, 0, 0, 0.16), 0 1px 10px rgba(0, 0, 0, 0.23) !important;
+  padding: 15px !important;
+  background-color: #fff;
+  border-radius: 2px;
+  text-align: center;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: #000;
+}
+
+.hindi-note-text,
+.english-note-text {
+  list-style-type: none;
+}
+.rules-main-container ol.hindi-rules-list,
+.rules-main-container ol.english-rules-list {
+  width: 100% !important;
+  margin: 0 !important;
+}
+.rules-main-container ol.hindi-rules-list li,
+.rules-main-container ol.english-rules-list li {
+  border-bottom: 2px solid #c4c4c4;
+  padding: 10px 20px;
+  color: var(--body-color-primary);
+}
+.rules-main-container {
+  font-size: 15px;
+}
+ol,
+ul {
+  padding-left: 2.5rem;
+}
+.main_menu_btn {
+  text-align: center;
+  margin: 0px auto !important;
+}
+.purp_btn {
+  color: #fff !important;
+  border-radius: 30px !important;
+  font-family: inherit !important;
+  font-size: 12px !important;
+  letter-spacing: 2px;
+  padding: 13px 35px;
+  background-color: #1c427c !important;
+  border: 1px solid #1c427c !important;
+  margin-top: 4%;
+}
+.rules-main-container .main_menu_btn .purp_btn {
+  background-color: var(--body-color-primary) !important;
+  color: #fff !important;
+  border: none !important;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.16), 0 3px 6px rgba(0, 0, 0, 0.23) !important;
+}
+@media (max-width: 767px) {
+  .lang-btn-container {
+    float: none;
+    margin: auto;
+    width: 100%;
+    place-content: center;
+    font-size: 14px;
+  }
+  .nav-pills .nav-link {
+    width: 90px;
+    height: 40px;
+    line-height: 24px !important;
+    color: #fff;
+    text-align: center;
+    line-height: 3;
+    cursor: pointer;
+  }
+  .rules-main-container {
+    width: calc(100% - 20px) !important;
+    margin: 0 10px 10px !important;
+  }
+}

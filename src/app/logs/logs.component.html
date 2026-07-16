@@ -1,0 +1,64 @@
+<div id="wrapper">
+  <app-header></app-header>
+  <div class="container">
+    <div class="account-ui">
+      <div class="table-responsive">
+        <table class="table table-bordered table-striped">
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">Match Name</th>
+              <th scope="col">Market Name</th>
+              <th scope="col">Selection Name</th>
+              <th scope="col" style="width: 120px">Log Type</th>
+              <th scope="col" style="width: 120px">Type</th>
+              <th scope="col" style="width: 120px">Date</th>
+              <th scope="col">Balance</th>
+              <th scope="col">Before Balance</th>
+              <th scope="col">After Balance</th>
+              <th scope="col">Liability</th>
+              <th scope="col">Before Liability</th>
+              <th scope="col">After Liability</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let d of logs | paginate : { itemsPerPage: itemsPerPage, currentPage: page, totalItems: totalPages }; let i = index">
+              <td>{{ i + 1 }}</td>
+              <td>{{ d.matchName }}</td>
+              <td>{{ d.marketName }}</td>
+              <td>
+                {{ d.selectionName }}
+              </td>
+              <td>{{ d.logType }}</td>
+              <td>
+                {{ d.type }}
+              </td>
+              <td>
+                {{ d.createdAt | date : 'medium' }}
+              </td>
+              <td>{{ d.balance }}</td>
+              <td>
+                {{ d.beforeBalance }}
+              </td>
+              <td>
+                {{ d.afterBalance }}
+              </td>
+              <td>{{ d.liability }}</td>
+              <td>
+                {{ d.beforeLiability }}
+              </td>
+              <td>
+                {{ d.afterLiability }}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <br />
+        <br />
+        <div class="text-center">
+          <pagination-controls (pageChange)="getLogs($event)"></pagination-controls>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,96 @@
+<div id="wrapper">
+  <app-header></app-header>
+  <!-- <app-sidebar></app-sidebar> -->
+  <div class="content-page m-0">
+    <div class="content">
+      <!-- banner code -->
+      <!-- <owl-carousel-o [options]="customOptions" class="p-0">
+        <ng-container *ngFor="let slide of slides">
+          <ng-template carouselSlide [id]="slide.id">
+            <div class="p-1">
+              <img [src]="slide.img" class="w-100" />
+            </div>
+          </ng-template>
+        </ng-container>
+      </owl-carousel-o> -->
+
+      <!-- banner  code end -->
+      <!-- <div class="casino-header">
+        <div class="title-wrap">
+          <div class="arrow-left pointer" routerLink="/home" title="home">
+            <i class="fas fa-arrow-left"></i>
+          </div>
+          <div class="MuiBox-root">Live Casino</div>
+        </div>
+      </div>
+      <div class="casino-banner">
+      </div> -->
+      <!-- <div style="height:60.8px;z-index: -1;" (scroll)="onscroll()" [ngClass]="navbarfixed?'nofixed': 'fixed'">
+      </div> -->
+      <div class="w-100 border-0">
+        <!-- <div class="category-sticky"> -->
+        <div class="category-block mt-4" (scroll)="onscroll()" [ngClass]="navbarfixed ? 'fixed' : 'nofixed'">
+          <div (click)="platform = ''" [ngClass]="{ active: platform == '' }">All</div>
+          <div id="{{ d.label }}" title="{{ d.label }}" class="pointer" [ngClass]="{ active: platform == d.label }"
+            *ngFor="let d of data" (click)="platform = d.label">
+            {{ d.label }}
+          </div>
+        </div>
+        <!-- </div> -->
+
+        <div class="container-fluid mb-3" *ngFor="let c of data | filterBy : ['label'] : platform : !!platform">
+          <div class="my-3 px-2">
+            <img src="assets/img/casino-dream.png" class="w-15px live-tv" />
+            <span class="text-dark fs-15 ps-2">{{ c.label }}</span>
+          </div>
+          <div class="casino-list px-2">
+            <div class="game-list">
+              <div class="game-item" *ngFor="let s of c.data">
+                <a [routerLink]="'game/' + s.game_code" class="game-img-wrap">
+                  <img [src]="s?.url_thumb" [alt]="s.name" class="w-100" />
+                </a>
+                <div class="bot-info">
+                  <div class="game-tit">
+                    <a class="txt">{{ s.provider_name }}</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- <app-footer></app-footer> -->
+</div>
+<div class="modal fade" id="warningDreamCasino" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false"
+  tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+  <div class="modal-dialog modal-sm modal-dialog-centered">
+    <div class="modal-content">
+      <div id="casino-tos-text" class="modal-body overflow-h text-center">
+        <p></p>
+        <h6><b>Please Note</b></h6>
+        <p></p>
+        <p></p>
+        <!-- <h5 class="text-danger casinoimp">All casino profitLoss will be 1 to 100 Ratio from now.</h5> -->
+        <img src="assets/img/coin.png" class="coin-img" alt="coin" />
+        <p></p>
+        <p></p>
+        100 Points = 1 Casino Point
+        <p></p>
+        <p></p>
+        <button type="button" class="btn btn-primary ms-3 submit" data-bs-dismiss="modal">Okay</button>
+        <button type="button" class="btn btn-danger ms-3" (click)="onSubmit()" routerLink="/home">
+          <strong>Cancel</strong>
+        </button>
+      </div>
+      <!-- <div class="modal-footer">
+        <span>I Agree</span>
+
+        <button type="button" class="btn btn-primary ms-3" data-bs-dismiss="modal">
+          <strong>Confirm</strong>
+        </button>
+      </div> -->
+    </div>
+  </div>
+</div>

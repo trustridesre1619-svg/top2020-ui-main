@@ -1,0 +1,180 @@
+.rounded-3 {
+  border-radius: 4px !important;
+}
+// .casino-list {
+//   margin-top: 2.75rem;
+// }
+.game-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 1.25rem 0.75rem;
+}
+
+.game-item {
+  position: relative;
+  cursor: pointer;
+  background-color: #32343b;
+  border-radius: 0.25rem;
+  overflow: hidden;
+}
+.game-img-wrap {
+  width: 100%;
+  display: block;
+  position: relative;
+  background-color: #111415;
+  color: #98a7b5;
+}
+.game-img-wrap img {
+  width: 100%;
+  height: 162px;
+  border-top-left-radius: 0.25rem;
+  border-top-right-radius: 0.25rem;
+}
+.bot-info {
+  padding: 0.5rem;
+}
+.bot-info .game-tit {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.bot-info .game-tit .txt {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 1px;
+  -webkit-flex: auto;
+  -ms-flex: auto;
+  flex: auto;
+}
+a.txt {
+  color: #98a7b5;
+  text-decoration: none;
+  font-size: 0.875rem;
+  &:active {
+    color: #3bc117;
+  }
+}
+// .fixed {
+//   position: fixed;
+//   width: 100%;
+//   transition: 0.2s linear;
+//   top: 0px;
+//   z-index: 99;
+//   background: #0f2327;
+// }
+// .nofixed {
+//   position: static;
+//   width: 100%;
+//   transition: 0.2s linear;
+//   top: -50px;
+// }
+.w-15px {
+  width: 15px;
+}
+.category-block::-webkit-scrollbar {
+  background: #000 !important;
+}
+.category-block::-webkit-scrollbar-thumb {
+  background: #ccc !important;
+}
+.category-block::-webkit-scrollbar {
+  height: 5px !important;
+}
+.casino-header {
+  display: flex;
+  padding: 0px;
+  height: 40px;
+  flex: 0 0 40px;
+  -webkit-box-pack: justify;
+  justify-content: space-between;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 16px;
+  -webkit-box-align: center;
+  align-items: center;
+  background: #1a4e61;
+}
+.casino-header .title-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}
+.arrow-left {
+  display: flex;
+  flex-direction: column;
+  width: 60px;
+  justify-content: center;
+  align-items: center;
+}
+
+.casino-banner {
+  min-height: 165px;
+  min-width: 100%;
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  -webkit-box-pack: end;
+  justify-content: flex-end;
+  text-decoration: none;
+  background-image: url(/assets/img/Evolution.png);
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: 50% center;
+}
+
+.category-block {
+  display: flex;
+  flex-direction: row;
+  -webkit-box-align: center;
+  align-items: center;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding: 5px;
+  > div {
+    min-width: 90px;
+    height: 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-around;
+    color: #000;
+    margin: 0px 4px 0px 2px;
+    border: 1px solid var(--market-row);
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    text-align: center;
+    &.active {
+      background-color: var(--market-row);
+    }
+  }
+}
+
+.coin-img {
+  height: 80px;
+  width: 80px;
+}
+
+.submit {
+  background-color: rgb(44, 79, 88);
+}
+
+@media (max-width: 767px) {
+  .category-block::-webkit-scrollbar {
+    height: 1px !important;
+  }
+  .casino-banner {
+    background-position: 47% center;
+  }
+  .game-img-wrap img {
+    width: 100%;
+    height: 130px;
+  }
+}
+@media screen and (max-width: 621px) {
+  .game-list {
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  }
+}

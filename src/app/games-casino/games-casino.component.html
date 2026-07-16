@@ -1,0 +1,18 @@
+<div id="wrapper">
+  <app-header></app-header>
+  <app-sidebar></app-sidebar>
+  <div class="content-page">
+    <div class="content">
+      <div class="container-fluid">
+        <div class="row py-3 mx-0">
+          <div class="col-6 col-md-4 col-lg-3 px-1 px-md-3 position-relative mb-3" *ngFor="let s of ['c1.png', 'c2.png', 'c3.png', 'c4.png', 'c5.png', 'c6.png']">
+            <a routerLink="/poker" class="rounded-3">
+              <img [src]="'assets/img/' + s" class="w-100 rounded-3" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <app-footer></app-footer>
+</div>

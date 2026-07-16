@@ -1,0 +1,21 @@
+<div id="wrapper">
+  <!-- <app-header></app-header>
+  <app-sidebar></app-sidebar> -->
+  <div class="content-page ms-0 mt-0 p-0">
+    <div class="content">
+      <div class="casino-header">
+        <div class="title-wrap">
+          <div class="arrow-left" routerLink="/gamehubCasino">
+            <img src="/src/assets/image/arrow_left.png" />
+          </div>
+          <div class="MuiBox-root">Live Casino</div>
+        </div>
+      </div>
+      <ng-container *ngIf="url">
+        <iframe [src]="url | safeUrl" style="height: calc(100vh - 40px)" width="100%" allowfullscreen="" frameborder="0"></iframe>
+      </ng-container>
+    </div>
+  </div>
+
+  <!-- <app-footer></app-footer> -->
+</div>

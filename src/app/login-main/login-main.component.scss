@@ -1,0 +1,144 @@
+.wrapper {
+  height: 100% !important;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.main {
+  float: left;
+  width: 100%;
+  height: 100% !important;
+  margin: 0 auto;
+}
+section {
+  position: relative;
+  width: 100%;
+  height: 100% !important;
+  overflow: hidden;
+}
+#page1 {
+  text-align: center;
+
+  height: 100% !important;
+  background-size: cover !important;
+  color: #fff;
+}
+
+.overlay {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  left: 0;
+  top: 0;
+  background: #000;
+  z-index: 2;
+  opacity: 0.3;
+}
+
+.login_main_sec {
+  background: url('/assets/image/welcome-bg.webp') center center no-repeat;
+  background-size: cover;
+}
+
+.content {
+  position: relative;
+  width: 100%;
+  top: 50%;
+  -webkit-transform: translate(0, -50%);
+  -ms-transform: translate(0, -50%);
+  transform: translate(0, -50%);
+  -webkit-transition: all 0.2s ease-out;
+  -moz-transition: all 0.2s ease-out;
+  transition: all 0.2s ease-out;
+  z-index: 3;
+}
+#page1 h1,
+#page1 h2,
+#page1 h3 {
+  color: #fff;
+}
+.heading {
+  text-align: center;
+  margin-bottom: 40px;
+  font-size: 48px;
+}
+.heading:after {
+  content: ' ';
+  display: block;
+  width: 100px;
+  height: 1px;
+  margin: 20px auto;
+  background: #4fbfa8;
+}
+a {
+  color: #4fbfa8;
+  text-decoration: none;
+}
+
+#page1 .btnl {
+  font-family: inherit;
+  font-size: inherit;
+  background: 0 0;
+  cursor: pointer;
+  padding: 15px 70px;
+  display: inline-block;
+  margin: 5px 30px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 700;
+  outline: 0;
+  position: relative;
+  -webkit-transition: all 0.3s;
+  -moz-transition: all 0.3s;
+  transition: all 0.3s;
+}
+
+.btnl:after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  -webkit-transition: all 0.3s;
+  -moz-transition: all 0.3s;
+  transition: all 0.3s;
+}
+.btnl-1c:active,
+.btnl-1c:hover {
+  color: #0e83cd;
+}
+.btnl-1c:active:after,
+.btnl-1c:hover:after {
+  width: 100%;
+}
+.btnl-1c:after {
+  width: 0%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  background: #fff;
+}
+.btnl-1 {
+  border: 2px solid #fff;
+  color: #fff;
+}
+@media (max-width: 1000px) {
+  .content {
+    position: relative;
+    padding: 80px 0;
+    top: 0;
+    -webkit-transform: translate(0, 0);
+    -ms-transform: translate(0, 0);
+    transform: translate(0, 0);
+  }
+}
+@media (max-width: 600px) {
+  #page1 .main-page-heading {
+    font-size: 40px;
+  }
+}
+@media (max-width: 480px) {
+  #page1 .main-page-heading {
+    font-size: 30px;
+  }
+  .btnl {
+    padding: 12px 60px;
+  }
+}
